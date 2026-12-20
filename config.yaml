@@ -1,0 +1,53 @@
+
+application:
+  name: biomedical-query-processing
+  version: 0.1.0
+  log_level: INFO
+
+ner:
+  enabled: true
+  provider: huggingface
+  model_id: quorumbio/biomedical-ner-gene-chemical-disease-species
+  revision: main
+  aggregation_strategy: simple
+  device: auto
+  batch_size: 8
+  max_length: 512
+  score_threshold: 0.50
+  local_files_only: false
+
+entity_linking:
+  enabled: true
+  fuzzy_suggestion_threshold: 90.0
+  ambiguity_margin: 3.0
+  max_candidates: 5
+  auto_link_exact: true
+  auto_link_fuzzy: false
+  require_type_match: true
+  aliases:
+    app gene: APP
+    gastric cancer: gastric carcinoma
+    stomach cancer: gastric carcinoma
+
+complexity:
+  default_max_hops: 1
+  multi_hop_hint: 3
+  max_hops_cap: 5
+
+graph:
+  enabled: true
+  uri: "neo4j://127.0.0.1:7687"
+  username: "neo4j"
+  database: "neo4j"
+  mapping_path: "data/final_entity_mapping.csv"
+  max_candidates: 5
+  node:
+    common_label: "Entity"
+    name_property: "name"
+  entity_type_mapping:
+    GENE_OR_GENE_PRODUCT: "Gene"
+    GENE: "Gene"
+    DISEASE: "Disease"
+    CHEMICAL: "Drug"
+    DRUG: "Drug"
+    TARGET: "Target"

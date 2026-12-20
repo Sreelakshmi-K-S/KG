@@ -1,0 +1,6 @@
+transformers>=4.44,<5
+torch>=2.2
+accelerate>=0.33
+rapidfuzz>=3.9
+PyYAML>=6.0
+pytest>=8.0
