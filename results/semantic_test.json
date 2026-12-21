@@ -1,0 +1,5239 @@
+{
+  "status": "success",
+  "mode": "query_processing_and_agentic_retrieval",
+  "question": "Find genes with similar biological mechanisms in gastric cancer.",
+  "query_processing": {
+    "original_question": "Find genes with similar biological mechanisms in gastric cancer.",
+    "normalized_question": "Find genes with similar biological mechanisms in gastric cancer.",
+    "entities": [
+      {
+        "text": "gastric cancer",
+        "label": "DISEASE",
+        "start": 49,
+        "end": 63,
+        "confidence": 0.998933732509613,
+        "canonical_name": "gastric carcinoma",
+        "canonical_id": "4:f07bc985-62b1-4c0b-b865-83175279bef1:7850",
+        "linking_status": "linked",
+        "candidates": [
+          {
+            "name": "gastric carcinoma",
+            "labels": [
+              "Entity",
+              "Disease"
+            ]
+          }
+        ]
+      }
+    ],
+    "intent": {
+      "intent": "MECHANISM_EXPLANATION",
+      "confidence": 0.8,
+      "method": "rule_based_baseline",
+      "matched_pattern": "\\bmechanisms?\\b"
+    },
+    "complexity": {
+      "level": "POTENTIALLY_MULTI_HOP",
+      "suggested_max_hops": 3,
+      "reasons": [
+        "Question contains biological mechanism, pathway, or intermediate-step signals.",
+        "Intent MECHANISM_EXPLANATION may require relationship traversal."
+      ],
+      "requires_graph_assessment": true
+    },
+    "retrieval_requirements": {
+      "intent": "MECHANISM_EXPLANATION",
+      "source_entities": [
+        "gastric carcinoma"
+      ],
+      "source_entity_ids": [
+        "4:f07bc985-62b1-4c0b-b865-83175279bef1:7850"
+      ],
+      "target_entities": [],
+      "target_entity_types": [
+        "Gene"
+      ],
+      "relationship_discovery": true,
+      "suggested_max_hops": 3,
+      "complexity_estimate": "POTENTIALLY_MULTI_HOP",
+      "graph_aware_reassessment_required": true,
+      "execution_status": "not_executed",
+      "entity_linking": {
+        "enabled": true,
+        "catalogue_loaded": false,
+        "summary": {
+          "linked": 1,
+          "candidate_found": 0,
+          "ambiguous": 0,
+          "alias_normalized": 0,
+          "unresolved": 0
+        }
+      },
+      "graph_resolution": {
+        "total": 1,
+        "linked": 1,
+        "ambiguous": 0,
+        "unresolved": 0
+      }
+    },
+    "graph_resolution_status": "resolved",
+    "warnings": [],
+    "pipeline_version": "0.1.0"
+  },
+  "agentic_retrieval": {
+    "status": "success",
+    "original_question": "Find genes with similar biological mechanisms in gastric cancer.",
+    "retrieval_plan": {
+      "status": "success",
+      "strategy": "hybrid",
+      "executable": true,
+      "missing_components": [],
+      "source_entities": [
+        "gastric carcinoma"
+      ],
+      "target_entity_types": [
+        "Gene"
+      ],
+      "initial_hops": 3,
+      "maximum_hops": 5,
+      "intent": "mechanism_explanation",
+      "intent_confidence": 0.8,
+      "complexity_level": "potentially_multi_hop",
+      "complexity_reasons": [
+        "Question contains biological mechanism, pathway, or intermediate-step signals.",
+        "Intent MECHANISM_EXPLANATION may require relationship traversal."
+      ],
+      "semantic_retrieval_required": true,
+      "graph_retrieval_required": true,
+      "allow_adaptive_expansion": true,
+      "planning_reason": "Selected hybrid retrieval based on query intent, complexity and semantic requirements."
+    },
+    "retrieval_method": "hybrid",
+    "total_results": 104,
+    "unique_target_count": 89,
+    "results": [
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "effect of interference targeting traf1",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:36589",
+        "target_name": "traf1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "effect of interference targeting traf1",
+          "traf1"
+        ],
+        "path_relationships": [
+          {
+            "source": "effect of interference targeting traf1",
+            "target": "traf1",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 4,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.655461311340332,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 73.95,
+          "evidence_score": 34.87,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 1
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "atpase dna binding protein 1",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:32350",
+        "target_name": "chd1l",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "atpase dna binding protein 1",
+          "chd1l"
+        ],
+        "path_relationships": [
+          {
+            "source": "atpase dna binding protein 1",
+            "target": "chd1l",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 4,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6312575936317444,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 73.95,
+          "evidence_score": 34.87,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 2
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:26436",
+        "target_name": "mirna - 21",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "mirna - 21"
+        ],
+        "path_relationships": [
+          {
+            "source": "mirna - 21",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 3,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 72.02,
+          "evidence_score": 30.04,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 3
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:37957",
+        "target_name": "ascl2",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "ascl2"
+        ],
+        "path_relationships": [
+          {
+            "source": "ascl2",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 3,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 72.02,
+          "evidence_score": 30.04,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 4
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:38654",
+        "target_name": "serca3",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "serca3"
+        ],
+        "path_relationships": [
+          {
+            "source": "serca3",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 3,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 72.02,
+          "evidence_score": 30.04,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 5
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:45867",
+        "target_name": "hmgb1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "hmgb1"
+        ],
+        "path_relationships": [
+          {
+            "source": "hmgb1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 3,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 72.02,
+          "evidence_score": 30.04,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 6
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "kato",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:46113",
+        "target_name": "ges",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "kato",
+          "ges"
+        ],
+        "path_relationships": [
+          {
+            "source": "ges",
+            "target": "kato",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 3,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6406561136245728,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 72.02,
+          "evidence_score": 30.04,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 7
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:36650",
+        "target_name": "bid",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "bid"
+        ],
+        "path_relationships": [
+          {
+            "source": "bid",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 3,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 72.02,
+          "evidence_score": 30.04,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 8
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:36833",
+        "target_name": "her2",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "her2"
+        ],
+        "path_relationships": [
+          {
+            "source": "her2",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 3,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 72.02,
+          "evidence_score": 30.04,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 9
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:43221",
+        "target_name": "fas",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "fas"
+        ],
+        "path_relationships": [
+          {
+            "source": "fas",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 3,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 72.02,
+          "evidence_score": 30.04,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 10
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "plvxshrna - traf1 - shrnas expression vector",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:36589",
+        "target_name": "traf1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "plvxshrna - traf1 - shrnas expression vector",
+          "traf1"
+        ],
+        "path_relationships": [
+          {
+            "source": "plvxshrna - traf1 - shrnas expression vector",
+            "target": "traf1",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.733830988407135,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 11
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "chromodomain helicase dna binding protein 5",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:33676",
+        "target_name": "tsg",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "chromodomain helicase dna binding protein 5",
+          "tsg"
+        ],
+        "path_relationships": [
+          {
+            "source": "chromodomain helicase dna binding protein 5",
+            "target": "tsg",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6864509582519531,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 12
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "chromodomain helicase dna binding protein 5",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:41559",
+        "target_name": "chd5",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "chromodomain helicase dna binding protein 5",
+          "chd5"
+        ],
+        "path_relationships": [
+          {
+            "source": "chromodomain helicase dna binding protein 5",
+            "target": "chd5",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6864509582519531,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 13
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "chromodomain helicase dna binding protein 5",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:48681",
+        "target_name": "1p36",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "chromodomain helicase dna binding protein 5",
+          "1p36"
+        ],
+        "path_relationships": [
+          {
+            "source": "chromodomain helicase dna binding protein 5",
+            "target": "1p36",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6864509582519531,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 14
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:28939",
+        "target_name": "fak",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "fak"
+        ],
+        "path_relationships": [
+          {
+            "source": "fak",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 15
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:31742",
+        "target_name": "klf17",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "klf17"
+        ],
+        "path_relationships": [
+          {
+            "source": "klf17",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 16
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:34739",
+        "target_name": "dkt",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "dkt"
+        ],
+        "path_relationships": [
+          {
+            "source": "dkt",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 17
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:34937",
+        "target_name": "matrix metalloproteinase",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "matrix metalloproteinase"
+        ],
+        "path_relationships": [
+          {
+            "source": "matrix metalloproteinase",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 18
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:34948",
+        "target_name": "gfra1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "gfra1"
+        ],
+        "path_relationships": [
+          {
+            "source": "gfra1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 19
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:37505",
+        "target_name": "vegfr - 2",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "vegfr - 2"
+        ],
+        "path_relationships": [
+          {
+            "source": "vegfr - 2",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 20
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:40622",
+        "target_name": "mir - 491 - 5p",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "mir - 491 - 5p"
+        ],
+        "path_relationships": [
+          {
+            "source": "mir - 491 - 5p",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 21
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:41816",
+        "target_name": "znf382",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "znf382"
+        ],
+        "path_relationships": [
+          {
+            "source": "znf382",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 22
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:43931",
+        "target_name": "circnrip1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "circnrip1"
+        ],
+        "path_relationships": [
+          {
+            "source": "circnrip1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 23
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:45377",
+        "target_name": "mir - 519d - 3p",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "mir - 519d - 3p"
+        ],
+        "path_relationships": [
+          {
+            "source": "mir - 519d - 3p",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 24
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:45724",
+        "target_name": "h19",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "h19"
+        ],
+        "path_relationships": [
+          {
+            "source": "h19",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 25
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:45813",
+        "target_name": "carbohydrate antigen [ ca ] 19 - 9",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "carbohydrate antigen [ ca ] 19 - 9"
+        ],
+        "path_relationships": [
+          {
+            "source": "carbohydrate antigen [ ca ] 19 - 9",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 26
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:46645",
+        "target_name": "myo6",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "myo6"
+        ],
+        "path_relationships": [
+          {
+            "source": "myo6",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 27
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:27601",
+        "target_name": "klotho",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "klotho"
+        ],
+        "path_relationships": [
+          {
+            "source": "klotho",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 28
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "helicase",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:32350",
+        "target_name": "chd1l",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "helicase",
+          "chd1l"
+        ],
+        "path_relationships": [
+          {
+            "source": "helicase",
+            "target": "chd1l",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6187585592269897,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 29
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "gt",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:38654",
+        "target_name": "serca3",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "gt",
+          "serca3"
+        ],
+        "path_relationships": [
+          {
+            "source": "gt",
+            "target": "serca3",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 2,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6147900223731995,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 69.52,
+          "evidence_score": 23.8,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 30
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "plvxshrna - traf1 - shrnas expression vector",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:33831",
+        "target_name": "effect of interference targeting traf1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "plvxshrna - traf1 - shrnas expression vector",
+          "effect of interference targeting traf1"
+        ],
+        "path_relationships": [
+          {
+            "source": "effect of interference targeting traf1",
+            "target": "plvxshrna - traf1 - shrnas expression vector",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.733830988407135,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 31
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "chromodomain helicase dna binding protein 5",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:39476",
+        "target_name": "p19ink4a",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "chromodomain helicase dna binding protein 5",
+          "p19ink4a"
+        ],
+        "path_relationships": [
+          {
+            "source": "chromodomain helicase dna binding protein 5",
+            "target": "p19ink4a",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6864509582519531,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 32
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "chromodomain helicase dna binding protein 5",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:48231",
+        "target_name": "p16arf",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "chromodomain helicase dna binding protein 5",
+          "p16arf"
+        ],
+        "path_relationships": [
+          {
+            "source": "chromodomain helicase dna binding protein 5",
+            "target": "p16arf",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6864509582519531,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 33
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "traf1 shrnas",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:36589",
+        "target_name": "traf1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "traf1 shrnas",
+          "traf1"
+        ],
+        "path_relationships": [
+          {
+            "source": "traf1 shrnas",
+            "target": "traf1",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6819778084754944,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 34
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "traf1 shrnas",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:46738",
+        "target_name": "plvx - shrna - traf1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "traf1 shrnas",
+          "plvx - shrna - traf1"
+        ],
+        "path_relationships": [
+          {
+            "source": "plvx - shrna - traf1",
+            "target": "traf1 shrnas",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6819778084754944,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 35
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:25823",
+        "target_name": "ciapin1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "ciapin1"
+        ],
+        "path_relationships": [
+          {
+            "source": "ciapin1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 36
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:26293",
+        "target_name": "vegf",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "vegf"
+        ],
+        "path_relationships": [
+          {
+            "source": "vegf",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 37
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:26510",
+        "target_name": "lats2",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "lats2"
+        ],
+        "path_relationships": [
+          {
+            "source": "lats2",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 38
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:26587",
+        "target_name": "mtor",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "mtor"
+        ],
+        "path_relationships": [
+          {
+            "source": "mtor",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 39
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:26594",
+        "target_name": "hotair",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "hotair"
+        ],
+        "path_relationships": [
+          {
+            "source": "hotair",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 40
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:26688",
+        "target_name": "znf143",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "znf143"
+        ],
+        "path_relationships": [
+          {
+            "source": "znf143",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 41
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:28259",
+        "target_name": "mir - 495",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "mir - 495"
+        ],
+        "path_relationships": [
+          {
+            "source": "mir - 495",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 42
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:29047",
+        "target_name": "orai2",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "orai2"
+        ],
+        "path_relationships": [
+          {
+            "source": "orai2",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 43
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:29865",
+        "target_name": "sp1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "sp1"
+        ],
+        "path_relationships": [
+          {
+            "source": "sp1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 44
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:31883",
+        "target_name": "transcription factor specificity protein 1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "transcription factor specificity protein 1"
+        ],
+        "path_relationships": [
+          {
+            "source": "transcription factor specificity protein 1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 45
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:32035",
+        "target_name": "meg3",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "meg3"
+        ],
+        "path_relationships": [
+          {
+            "source": "meg3",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 46
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:33040",
+        "target_name": "zeb2",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "zeb2"
+        ],
+        "path_relationships": [
+          {
+            "source": "zeb2",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 47
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:33316",
+        "target_name": "spry4",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "spry4"
+        ],
+        "path_relationships": [
+          {
+            "source": "spry4",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 48
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:33966",
+        "target_name": "matrix metalloproteinase 9",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "matrix metalloproteinase 9"
+        ],
+        "path_relationships": [
+          {
+            "source": "matrix metalloproteinase 9",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 49
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:34782",
+        "target_name": "cdh1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "cdh1"
+        ],
+        "path_relationships": [
+          {
+            "source": "cdh1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 50
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:36689",
+        "target_name": "col4a2",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "col4a2"
+        ],
+        "path_relationships": [
+          {
+            "source": "col4a2",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 51
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:36833",
+        "target_name": "her2",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "her2"
+        ],
+        "path_relationships": [
+          {
+            "source": "her2",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 52
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:38119",
+        "target_name": "mta2",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "mta2"
+        ],
+        "path_relationships": [
+          {
+            "source": "mta2",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 53
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:38667",
+        "target_name": "mir - 335",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "mir - 335"
+        ],
+        "path_relationships": [
+          {
+            "source": "mir - 335",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 54
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:39106",
+        "target_name": "hoxc - as1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "hoxc - as1"
+        ],
+        "path_relationships": [
+          {
+            "source": "hoxc - as1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 55
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:40183",
+        "target_name": "mir - 224 - 5p",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "mir - 224 - 5p"
+        ],
+        "path_relationships": [
+          {
+            "source": "mir - 224 - 5p",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 56
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:40621",
+        "target_name": "malat1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "malat1"
+        ],
+        "path_relationships": [
+          {
+            "source": "malat1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 57
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:40777",
+        "target_name": "cyclin d1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "cyclin d1"
+        ],
+        "path_relationships": [
+          {
+            "source": "cyclin d1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 58
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:41384",
+        "target_name": "hhat",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "hhat"
+        ],
+        "path_relationships": [
+          {
+            "source": "hhat",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 59
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:41422",
+        "target_name": "fabp4",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "fabp4"
+        ],
+        "path_relationships": [
+          {
+            "source": "fabp4",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 60
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:41450",
+        "target_name": "prss3",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "prss3"
+        ],
+        "path_relationships": [
+          {
+            "source": "prss3",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 61
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:41980",
+        "target_name": "mmp",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "mmp"
+        ],
+        "path_relationships": [
+          {
+            "source": "mmp",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 62
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:42420",
+        "target_name": "cea",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "cea"
+        ],
+        "path_relationships": [
+          {
+            "source": "cea",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 63
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:42838",
+        "target_name": "lats1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "lats1"
+        ],
+        "path_relationships": [
+          {
+            "source": "lats1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 64
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:45487",
+        "target_name": "estrogen and progesterone receptor",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "estrogen and progesterone receptor"
+        ],
+        "path_relationships": [
+          {
+            "source": "estrogen and progesterone receptor",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 65
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:45853",
+        "target_name": "irf",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "irf"
+        ],
+        "path_relationships": [
+          {
+            "source": "irf",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 66
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:46283",
+        "target_name": "skp2",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "skp2"
+        ],
+        "path_relationships": [
+          {
+            "source": "skp2",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 67
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:46423",
+        "target_name": "loxl4",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "loxl4"
+        ],
+        "path_relationships": [
+          {
+            "source": "loxl4",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 68
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:46607",
+        "target_name": "ptpn1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "ptpn1"
+        ],
+        "path_relationships": [
+          {
+            "source": "ptpn1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 69
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:46751",
+        "target_name": "pnet",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "pnet"
+        ],
+        "path_relationships": [
+          {
+            "source": "pnet",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 70
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:47307",
+        "target_name": "timp3",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "timp3"
+        ],
+        "path_relationships": [
+          {
+            "source": "timp3",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 71
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:47871",
+        "target_name": "pcgem1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "pcgem1"
+        ],
+        "path_relationships": [
+          {
+            "source": "pcgem1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 72
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:48234",
+        "target_name": "reck",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "reck"
+        ],
+        "path_relationships": [
+          {
+            "source": "reck",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 73
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "metastasis",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:48723",
+        "target_name": "foxc1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "metastasis",
+          "foxc1"
+        ],
+        "path_relationships": [
+          {
+            "source": "foxc1",
+            "target": "metastasis",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.665306806564331,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 74
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "effect of interference targeting traf1",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:42332",
+        "target_name": "plvxshrna - traf1 - shrnas expression vector",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "effect of interference targeting traf1",
+          "plvxshrna - traf1 - shrnas expression vector"
+        ],
+        "path_relationships": [
+          {
+            "source": "effect of interference targeting traf1",
+            "target": "plvxshrna - traf1 - shrnas expression vector",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.655461311340332,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 75
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "kato",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:26301",
+        "target_name": "stkm",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "kato",
+          "stkm"
+        ],
+        "path_relationships": [
+          {
+            "source": "kato",
+            "target": "stkm",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6406561136245728,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 76
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "kato",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:38654",
+        "target_name": "serca3",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "kato",
+          "serca3"
+        ],
+        "path_relationships": [
+          {
+            "source": "kato",
+            "target": "serca3",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6406561136245728,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 77
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "kato",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:39383",
+        "target_name": "mkn28",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "kato",
+          "mkn28"
+        ],
+        "path_relationships": [
+          {
+            "source": "kato",
+            "target": "mkn28",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6406561136245728,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 78
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "kato",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:48462",
+        "target_name": "serca3 mrna",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "kato",
+          "serca3 mrna"
+        ],
+        "path_relationships": [
+          {
+            "source": "kato",
+            "target": "serca3 mrna",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6406561136245728,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 79
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "kato",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:33771",
+        "target_name": "heparanase",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "kato",
+          "heparanase"
+        ],
+        "path_relationships": [
+          {
+            "source": "heparanase",
+            "target": "kato",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6406561136245728,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 80
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "kato",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:46108",
+        "target_name": "gt",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "kato",
+          "gt"
+        ],
+        "path_relationships": [
+          {
+            "source": "gt",
+            "target": "kato",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6406561136245728,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 81
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "kato",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:46202",
+        "target_name": "3tkb",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "kato",
+          "3tkb"
+        ],
+        "path_relationships": [
+          {
+            "source": "3tkb",
+            "target": "kato",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6406561136245728,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 82
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:24869",
+        "target_name": "fhit",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "fhit"
+        ],
+        "path_relationships": [
+          {
+            "source": "fhit",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 83
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:29728",
+        "target_name": "mir - 613",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "mir - 613"
+        ],
+        "path_relationships": [
+          {
+            "source": "mir - 613",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 84
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:37052",
+        "target_name": "beclin1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "beclin1"
+        ],
+        "path_relationships": [
+          {
+            "source": "beclin1",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 85
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:37825",
+        "target_name": "mir - 551b - 3p",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "mir - 551b - 3p"
+        ],
+        "path_relationships": [
+          {
+            "source": "mir - 551b - 3p",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 86
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:38558",
+        "target_name": "s100a11",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "s100a11"
+        ],
+        "path_relationships": [
+          {
+            "source": "s100a11",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 87
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:40880",
+        "target_name": "mir - 217",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "mir - 217"
+        ],
+        "path_relationships": [
+          {
+            "source": "mir - 217",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 88
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:41422",
+        "target_name": "fabp4",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "fabp4"
+        ],
+        "path_relationships": [
+          {
+            "source": "fabp4",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 89
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:41700",
+        "target_name": "mir - 21",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "mir - 21"
+        ],
+        "path_relationships": [
+          {
+            "source": "mir - 21",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 90
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:41980",
+        "target_name": "mmp",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "mmp"
+        ],
+        "path_relationships": [
+          {
+            "source": "mmp",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 91
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:43931",
+        "target_name": "circnrip1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "circnrip1"
+        ],
+        "path_relationships": [
+          {
+            "source": "circnrip1",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 92
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:45582",
+        "target_name": "mir ‑ 454",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "mir ‑ 454"
+        ],
+        "path_relationships": [
+          {
+            "source": "mir ‑ 454",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 93
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:46021",
+        "target_name": "ocum",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "ocum"
+        ],
+        "path_relationships": [
+          {
+            "source": "ocum",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 94
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:48292",
+        "target_name": "notch2",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "notch2"
+        ],
+        "path_relationships": [
+          {
+            "source": "notch2",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 95
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "tumour",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:48723",
+        "target_name": "foxc1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "tumour",
+          "foxc1"
+        ],
+        "path_relationships": [
+          {
+            "source": "foxc1",
+            "target": "tumour",
+            "relationship_type": "GENE_ASSOCIATED_WITH_DISEASE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_DISEASE",
+              "source_labels": [
+                "Entity",
+                "Disease"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.638222873210907,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 96
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "atpase dna binding protein 1",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:30619",
+        "target_name": "helicase",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "atpase dna binding protein 1",
+          "helicase"
+        ],
+        "path_relationships": [
+          {
+            "source": "helicase",
+            "target": "atpase dna binding protein 1",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6312575936317444,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 97
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "helicase",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:47639",
+        "target_name": "atpase dna binding protein 1",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "helicase",
+          "atpase dna binding protein 1"
+        ],
+        "path_relationships": [
+          {
+            "source": "helicase",
+            "target": "atpase dna binding protein 1",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6187585592269897,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 98
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "gt",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:26301",
+        "target_name": "stkm",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "gt",
+          "stkm"
+        ],
+        "path_relationships": [
+          {
+            "source": "gt",
+            "target": "stkm",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6147900223731995,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 99
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "gt",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:39383",
+        "target_name": "mkn28",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "gt",
+          "mkn28"
+        ],
+        "path_relationships": [
+          {
+            "source": "gt",
+            "target": "mkn28",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6147900223731995,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 100
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "gt",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:41111",
+        "target_name": "kato",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "gt",
+          "kato"
+        ],
+        "path_relationships": [
+          {
+            "source": "gt",
+            "target": "kato",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6147900223731995,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 101
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "gt",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:46202",
+        "target_name": "3tkb",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "gt",
+          "3tkb"
+        ],
+        "path_relationships": [
+          {
+            "source": "gt",
+            "target": "3tkb",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6147900223731995,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 102
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "gt",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:48462",
+        "target_name": "serca3 mrna",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "gt",
+          "serca3 mrna"
+        ],
+        "path_relationships": [
+          {
+            "source": "gt",
+            "target": "serca3 mrna",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6147900223731995,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 103
+        }
+      },
+      {
+        "source_id": null,
+        "source_name": "gastric carcinoma",
+        "source_labels": [],
+        "semantic_entity": "gt",
+        "target_id": "4:1cddc972-7bb2-4660-8801-f160c7ee3e0b:46113",
+        "target_name": "ges",
+        "target_labels": [
+          "Entity",
+          "Gene"
+        ],
+        "hop_count": 1,
+        "path_nodes": [
+          "gt",
+          "ges"
+        ],
+        "path_relationships": [
+          {
+            "source": "ges",
+            "target": "gt",
+            "relationship_type": "GENE_ASSOCIATED_WITH_GENE",
+            "evidence_count": 1,
+            "validation": {
+              "is_valid": true,
+              "validation_status": "consistent",
+              "reason": "Endpoint labels match the expected structural relationship pattern.",
+              "relationship_category": "GENE_ASSOCIATED_WITH_GENE",
+              "source_labels": [
+                "Entity",
+                "Gene"
+              ],
+              "target_labels": [
+                "Entity",
+                "Gene"
+              ]
+            }
+          }
+        ],
+        "semantic_similarity": 0.6147900223731995,
+        "retrieval_method": "hybrid",
+        "ranking": {
+          "total_score": 66.01,
+          "evidence_score": 15.02,
+          "hop_score": 100.0,
+          "validation_score": 100.0,
+          "relevance_score": 100.0,
+          "rank": 104
+        }
+      }
+    ],
+    "gap_analysis": {
+      "status": "sufficient",
+      "relevant_path_count": 104,
+      "unique_target_count": 89,
+      "minimum_required_targets": 5,
+      "total_relationships_checked": 104,
+      "consistent_relationship_count": 104,
+      "dataset_observed_unverified_count": 0,
+      "insufficient_evidence_paths": 0,
+      "missing_relationship_paths": 0,
+      "potential_label_mismatch_count": 0,
+      "gaps": [],
+      "requires_further_retrieval": false
+    },
+    "execution_history": [
+      {
+        "strategy": "hybrid",
+        "semantic_graph_path_count": 104
+      }
+    ],
+    "agent_decisions": {
+      "selected_strategy": "hybrid",
+      "planning_reason": "Selected hybrid retrieval based on query intent, complexity and semantic requirements.",
+      "adaptive_expansion_allowed": true,
+      "further_retrieval_required": false
+    }
+  }
+}
