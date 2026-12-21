@@ -1,34 +1,94 @@
-# Biomedical Query Processing Module
+# Adaptive Multi-Hop Agentic GraphRAG for Gastric Cancer
 
-A standalone, modular query-processing component for a biomedical GraphRAG system.
-It can be developed before the Neo4j knowledge graph exists. Graph-dependent entity
-resolution is explicitly marked as pending until a graph/ontology catalogue is connected.
+An integrated biomedical question-answering retrieval project combining a biomedical query-processing pipeline with an adaptive, graph-based retrieval subsystem over the Gastric Cancer Knowledge Graph.
 
-## Recommended NER checkpoint
+The system processes a natural-language biomedical question, extracts and normalizes entities, identifies query intent and complexity, and then selects an appropriate retrieval strategy. Retrieval can use graph neighbourhoods, multi-hop paths, stored entity embeddings, or a hybrid of semantic candidate discovery and graph expansion.
 
-Default: `quorumbio/biomedical-ner-gene-chemical-disease-species`
+> **Research note:** Retrieved paths, structural relationship validation, ranking scores, and embedding similarity are evidence signals. They do not independently establish biomedical causality, clinical validity, or scientific truth.
 
-This BioMedBERT-based token-classification checkpoint recognizes Gene (including gene
-products), Chemical, Disease, Species, Variant and CellLine mentions. It does not provide
-a dedicated Biological Process or Pathway class. Validate it on your own biomedical
-question set before claiming performance. The checkpoint is configurable in
-`config.yaml`; it can be replaced without changing the rest of the pipeline.
+## 1. System overview
 
-Model card:
-https://huggingface.co/quorumbio/biomedical-ner-gene-chemical-disease-species
+The project has two connected major components:
 
-## 1. Requirements
+1. **Biomedical query processing** — preprocesses the question, performs biomedical named-entity recognition, normalizes entity mentions, detects intent, estimates complexity, and resolves entities against the graph.
+2. **Agentic GraphRAG retrieval** — plans and executes single-hop, multi-hop, semantic, or hybrid retrieval; validates relationship endpoint patterns; detects evidence gaps; ranks results; and can adapt graph traversal depth.
 
-- Windows 10/11
-- Python 3.10 or 3.11 (recommended)
-- VS Code with the Python extension
-- Internet access for the first model download
-- RAM: 8 GB minimum is preferable; CPU inference works but may be slower.
-  A compatible NVIDIA GPU is optional.
+### High-level workflow
 
-## 2. Setup in Windows PowerShell
+```text
+Natural-language biomedical question
+                |
+                v
+       Query-processing module
+   preprocessing / NER / normalization
+      intent / complexity / resolution
+                |
+                v
+        Retrieval requirements
+                |
+                v
+         Agentic retrieval planner
+                |
+       +--------+---------+----------+
+       |        |         |          |
+       v        v         v          v
+   Single-hop Multi-hop Semantic   Hybrid
+       |        |         |          |
+       +--------+---------+----------+
+                |
+                v
+       Relationship validation
+                |
+                v
+       Gap detection and ranking
+                |
+                v
+       Adaptive retrieval control
+                |
+                v
+       Structured retrieval evidence
+```
 
-Open this folder in VS Code. In the integrated terminal:
+## 2. Repository structure
+
+```text
+KG-main/
+├── main.py
+├── config.yaml
+├── requirements.txt
+├── query_processing/             # Biomedical query-processing component
+├── retrieval/                    # Agentic GraphRAG retrieval subsystem
+│   ├── adaptive_controller.py
+│   ├── agentic_retriever.py
+│   ├── evidence_ranker.py
+│   ├── gap_detector.py
+│   ├── hybrid_retriever.py
+│   ├── multi_hop.py
+│   ├── relationship_validator.py
+│   ├── retrieval_planner.py
+│   ├── semantic_retriever.py
+│   └── single_hop.py
+├── data/
+│   ├── mkg_gc_original/
+│   └── neo4j_import/
+├── tests/
+├── results/                      # Saved retrieval experiment outputs
+├── docs/
+│   ├── adaptive_retrieval_documentation.md
+│   └── adaptive_retrieval_documentation.txt
+└── README.md
+```
+
+## 3. Requirements
+
+- Windows 10/11 or another supported Python environment.
+- Python 3.10 or 3.11 (recommended for the current project setup).
+- A running Neo4j instance containing the Gastric Cancer Knowledge Graph.
+- Access to the graph using the connection settings configured for the project.
+- Internet access on the first run if the configured Hugging Face NER model is not already cached.
+- Sufficient disk space and memory for the biomedical model and embedding data.
+
+Install dependencies in Windows PowerShell:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -37,97 +97,118 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-If PowerShell blocks activation for this terminal session only:
+If PowerShell blocks activation for the current terminal session:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-If `py -3.11` is unavailable, install Python 3.11 and select that interpreter in VS Code.
+## 4. Configuration and Neo4j
 
-## 3. Run
+Review `config.yaml` before running the system. Configure the Neo4j connection to point to the Neo4j instance that contains the project graph.
 
-First run downloads the Hugging Face model and may take several minutes:
+Do not commit passwords, API keys, access tokens, or personal credentials. Keep secrets in local environment variables or another private configuration mechanism. Each collaborator should configure their own local credentials.
+
+The graph import data is located under `data/neo4j_import/`. The graph used by the retrieval subsystem is expected to contain the project entity labels and relationship data. The current graph representation uses the Neo4j relationship type `RELATION`, with the original biomedical relationship category stored in the relationship property `r.type`.
+
+## 5. Running the integrated system
+
+Run a complete question-processing and retrieval workflow:
 
 ```powershell
-python main.py --question "How is the APP gene related to Alzheimer's disease?"
+python main.py --question "What genes are associated with gastric cancer?"
 ```
 
-For a quick pipeline test without loading the large NER model:
+Run query processing without graph retrieval:
+
+```powershell
+python main.py --question "Which diseases are associated with BRCA1?" --query-only
+```
+
+For software-path testing without loading the biomedical NER model:
 
 ```powershell
 python main.py --question "Which diseases are associated with BRCA1?" --disable-ner
 ```
 
-The `--disable-ner` option is for software-path testing only. It does not perform biomedical
-entity recognition and must not be used to report NER results.
+`--disable-ner` is for software-path testing only. It does not perform biomedical entity recognition and must not be used to report NER performance.
 
-Save machine-readable output:
-
-```powershell
-python main.py --question "What diseases are associated with BRCA1?" --output reports\query.json
-```
-
-Run unit tests:
+Save the final machine-readable output:
 
 ```powershell
-python -m pytest
+python main.py --question "What genes are associated with gastric cancer?" --output results\my_query.json
 ```
 
-## 4. Architecture
+## 6. Retrieval strategies
 
-1. `preprocessing.py` - conservative text normalization; preserves the original question.
-2. `biomedical_ner.py` - pluggable Hugging Face token-classification inference.
-3. `entity_normalization.py` - alias normalization and optional fuzzy candidate suggestions.
-4. `intent_detection.py` - transparent baseline intent classifier.
-5. `complexity_analysis.py` - heuristic retrieval requirement estimate, not a graph traversal decision.
-6. `query_processor.py` - orchestrates the stages and produces a stable JSON-compatible request.
-7. `schemas.py` - typed data contracts.
+| Strategy | Purpose |
+|---|---|
+| Single-hop | Retrieves entities directly connected to resolved source entities. |
+| Multi-hop | Explores graph paths over multiple relationship steps. |
+| Semantic | Retrieves graph entities with similar stored embedding representations. |
+| Hybrid | Uses semantic candidates and expands their graph neighbourhoods. |
 
-## 5. Important limitations and research practice
+The retrieval planner selects a strategy using query requirements, intent, and complexity signals. The agentic retriever coordinates the selected retrieval components and returns structured evidence.
 
-- This module does not execute Cypher and does not claim an entity is present in Neo4j.
-- Entity linking to the actual graph requires the graph's labels, canonical IDs, aliases and
-  relationship schema. Until supplied, mentions remain `unresolved` or `catalogue_only`.
-- A fuzzy match is a candidate, not proof of identity. Never auto-merge biomedical concepts
-  solely because their names are similar.
-- The intent and complexity components are initial transparent baselines. Evaluate them on
-  an annotated question set; refine or train a classifier if the baseline is inadequate.
-- `maximum_hops` is a retrieval hint, not a guarantee. The adaptive retriever should make the
-  final graph-aware decision after inspecting graph connectivity and evidence.
-- NER model performance varies by domain and entity type. Build an annotated test set from
-  the types of biomedical questions your system will receive, and report precision, recall
-  and F1 before making performance claims.
-- For a publication-quality system, record model ID/revision, package versions, config,
-  threshold, evaluation dataset and random seeds. Pin a model revision after selecting it.
+## 7. Adaptive retrieval, validation, and ranking
 
-## 6. Next integration point
+The adaptive controller begins with an initial graph traversal depth and evaluates the returned evidence. It can increase the hop depth when the number of unique targets is below the configured minimum, subject to a maximum hop limit. It can stop early when sufficient unique targets have been found.
 
-When the graph becomes available, implement a `GraphEntityCatalog` adapter that returns
-canonical entity IDs, labels, aliases and supported relationship types. Replace the
-catalogue stub in `entity_normalization.py` with this adapter. Keep the output contract
-in `schemas.py` stable so the adaptive retrieval module can consume it.
+The relationship validator compares observed endpoint labels with expected endpoint patterns for supported biomedical relationship categories. Its statuses distinguish structurally consistent patterns from dataset-observed but unverified patterns, potential label mismatches, and unknown cases.
 
-## 7. Project layout
+The gap detector summarizes evidence coverage and validation findings. The evidence ranker combines evidence strength, hop depth, validation status, and target relevance into a ranking score.
 
-```text
-biomedical_query_processing/
-├── config.yaml
-├── requirements.txt
-├── main.py
-├── query_processing/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── schemas.py
-│   ├── preprocessing.py
-│   ├── biomedical_ner.py
-│   ├── entity_normalization.py
-│   ├── intent_detection.py
-│   ├── complexity_analysis.py
-│   └── query_processor.py
-└── tests/
-    ├── test_preprocessing.py
-    ├── test_intent.py
-    └── test_complexity.py
+These are retrieval and structural-quality mechanisms. They do not replace biomedical expert review or independent scientific validation.
+
+## 8. Tests
+
+Run the project test suite:
+
+```powershell
+python -m pytest -v
 ```
+
+Run an individual retrieval test script when needed:
+
+```powershell
+python test_single_hop.py
+python test_multi_hop.py
+python test_relationship_validator.py
+python test_evidence_ranker.py
+python test_adaptive_retrieval.py
+```
+
+The saved files in `results/` and `adaptive_output.txt` are experiment outputs from the development environment. Their contents should be interpreted alongside the documented test conditions and limitations; they are not a substitute for rerunning tests on another machine.
+
+## 9. Detailed documentation
+
+For the full retrieval design, module-by-module explanation, algorithms, validation and ranking logic, test observations, known limitations, and a guide-facing explanation, see:
+
+- [Adaptive retrieval documentation (Markdown)](docs/adaptive_retrieval_documentation.md)
+- [Adaptive retrieval documentation (text)](docs/adaptive_retrieval_documentation.txt)
+
+## 10. Important limitations and research practice
+
+- Graph retrieval depends on a correctly configured and accessible Neo4j database.
+- Entity normalization and graph resolution can produce candidates; a candidate match is not automatically proof of identity.
+- Structural relationship validation checks label-pattern consistency, not the biological truth of an assertion.
+- Dataset-observed endpoint combinations are evidence of occurrence in the dataset, not independent scientific verification.
+- Semantic similarity is calculated using the available stored entity embeddings. Similarity does not prove a biomedical relationship.
+- Hybrid retrieval expands graph neighbourhoods around semantic candidates; it is not equivalent to unrestricted multi-hop traversal.
+- Retrieval ranking is a prioritization mechanism, not a clinical confidence score.
+- Adaptive expansion should be evaluated on representative questions. A real-graph early-stop result does not by itself demonstrate that real-graph expansion was triggered.
+- Report evaluation data, model versions, configuration, thresholds, and software versions when presenting research results.
+
+## 11. Collaboration
+
+To assess the project on another machine, a collaborator should:
+
+1. Clone the repository.
+2. Create and activate a Python virtual environment.
+3. Install `requirements.txt`.
+4. Configure their own Neo4j connection and private credentials.
+5. Confirm that the required graph is available in Neo4j.
+6. Run the tests and a sample question.
+7. Review the detailed documentation and saved experiment outputs.
+
