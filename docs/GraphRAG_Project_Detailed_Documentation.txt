@@ -1,0 +1,1475 @@
+ADAPTIVE MULTI-HOP AGENTIC GRAPHRAG FOR GASTRIC CANCER DETAILED PROJECT
+DEVELOPMENT AND MODULE DOCUMENTATION
+================================================================
+
+Document purpose
+
+This document records the project architecture, the role and working of
+each implemented module, the development sequence, the main problems
+encountered, the corrections made, the tests performed, the observed
+outputs, and the current limitations. It is intended as a technical
+learning and guide-discussion document.
+
+IMPORTANT ACCURACY NOTE
+
+This document is based on the project structure, development notes,
+terminal outputs, and implementation details available during the
+development conversation. Some source files and the complete Neo4j
+configuration were not available for direct inspection when this
+document was prepared. Therefore, where an exact internal implementation
+detail has not been confirmed, it is described at the architectural
+level rather than invented. The complete end-to-end pipeline has NOT yet
+been demonstrated as one integrated execution. Individual module tests
+and selected integration checks have been performed. Do not describe the
+entire system as fully end-to-end validated until that test has been
+completed.
+
+================================================================ 1.
+PROJECT OVERVIEW
+================================================================
+
+1.1 Project title
+
+Adaptive Multi-Hop Agentic GraphRAG for Gastric Cancer.
+
+1.2 Project objective
+
+The project aims to build a question-answering system for gastric-cancer
+biomedical questions using a knowledge graph and retrieval-augmented
+generation. Instead of asking a language model to answer only from its
+pretrained knowledge, the system retrieves graph evidence, organizes
+that evidence into a context, generates an answer with a locally hosted
+language model, and checks whether the answer’s entities and
+relationship entries can be traced back to the supplied graph evidence.
+
+The intended workflow is:
+
+    User question
+        |
+        v
+    Biomedical query processing
+        |
+        v
+    Adaptive / agentic graph retrieval
+        |
+        v
+    Evidence integration and context construction
+        |
+        v
+    Local LLM answer generation
+        |
+        v
+    Answer verification
+        |
+        v
+    Final answer and verification report
+
+1.3 Why this architecture is used
+
+Biomedical questions may contain disease names, gene symbols, drugs,
+pathways, abbreviations, and relationships. A simple keyword search can
+miss equivalent names or return too much irrelevant information. A graph
+can represent entities and their relationships, while multi-hop
+retrieval can explore connected evidence beyond the first directly
+connected node.
+
+The project separates the workflow into modules so that: - the question
+can be interpreted before retrieval; - graph retrieval can select a
+suitable strategy; - evidence from retrieval methods can be combined and
+organized; - the language model receives a bounded evidence context; -
+generated claims can be checked against the evidence that was supplied.
+
+1.4 Scope of the current implementation
+
+The project folder contains the following major packages:
+
+-   query_processing/
+-   retrieval/
+-   evidence_integration/
+-   answer_generation/
+-   answer_verification/
+
+It also contains Neo4j import and data preparation utilities, test
+scripts, configuration, documentation, and JSON outputs from
+module-level runs.
+
+The current demonstrated example question is:
+
+    What genes are associated with gastric cancer?
+
+The evidence context used in the recent answer-generation and
+verification runs contained 2,175 unique evidence records available to
+the context builder, of which 100 were included in the generated
+context. The context was marked as truncated. The generated answer
+contained 75 structurally consistent canonical gene-disease entries and
+25 other recorded relationship entries.
+
+These are results from the recorded run, not a claim that the knowledge
+graph contains only 100 relationships or that the displayed genes are
+all known gastric-cancer genes.
+
+================================================================ 2.
+KNOWLEDGE GRAPH AND DATA PREPARATION
+================================================================
+
+2.1 Role of the knowledge graph
+
+Neo4j is used as the graph database. The graph stores biomedical
+entities as nodes and biomedical associations as relationships or
+relationship records. The retrieval modules query this graph to obtain
+evidence relevant to a user question.
+
+The project uses entity labels such as Disease and Gene in addition to a
+general Entity label. An example observed in Neo4j was:
+
+    "gastric carcinoma"
+    Labels: Entity, Gene, Disease, Drug
+
+This illustrates an important data-quality issue: one node can have
+multiple labels. The labels should not be interpreted as mutually
+exclusive categories unless the data model explicitly guarantees that
+they are.
+
+2.2 Import and preparation files
+
+The project root contains utilities including:
+
+-   prepare_neo4j_import.py
+-   build_entity_catalogue.py
+-   build_relationship_catalogue.py
+-   build_embedding_mapping.py
+-   resolve_embedding_names.py
+-   save_embedding_vectors.py
+-   validate_relationships.py
+-   verify_catalogues.py
+-   verify_embedding_mapping.py
+-   verify_embedding_vectors.py
+-   verify_final_entity_mapping.py
+-   verify_neo4j_mapping.py
+-   verify_relationship_mapping.py
+-   inspect_graph_csv.py
+-   inspect_relationship_structure.py
+-   analyze_relationships.py
+-   analyze_raw_relationships.py
+-   compare_entities.py
+-   verify_brace_mismatches.py
+
+These scripts support inspection, catalogue construction, entity
+mapping, embedding mapping, Neo4j import preparation, and validation.
+Their presence does not by itself prove that every script is part of the
+runtime question answering pipeline.
+
+2.3 Entity catalogue
+
+The entity catalogue supports matching question entities with graph
+entities. It is important because biomedical mentions may have spelling
+variations, abbreviations, punctuation differences, or alternate names.
+
+The project includes: - data/entity_catalogue.json -
+data/final_entity_mapping.csv - data/neo4j_mapping_report.csv
+
+The catalogue and mapping utilities help establish which names or
+identifiers refer to graph entities. Matching a name is not
+automatically the same as proving that two biomedical terms are
+biologically equivalent. Ambiguous aliases need careful review.
+
+2.4 Relationship catalogue and relationship validation
+
+The project includes: - data/relationship_catalogue.json -
+data/relationship_verification_report.csv -
+data/neo4j_import/relationship_validation_report.csv -
+data/neo4j_import/relationship_validation_summary.csv
+
+An issue encountered during graph inspection was that relationship
+categories were present in a relationship property such as r.type,
+rather than being converted into distinct Neo4j relationship types. This
+distinction matters.
+
+For example, a relationship may be stored structurally as a generic
+relationship while its original category is retained as a property. A
+query that looks only for a named Neo4j relationship type may therefore
+fail to find it. The retrieval and validation code must inspect the
+actual data model.
+
+A further issue was the difference between structural relationship
+consistency and biological truth. A relationship can pass a structural
+rule because its endpoint labels fit an expected pattern. That does not
+prove the association is experimentally established, clinically
+relevant, causal, or universally accepted.
+
+2.5 Embedding mapping and name-resolution challenges
+
+The project contains embedding-related data and utilities, including:
+
+-   data/mkg_gc_original/embedding_vectors.npz
+-   data/mkg_gc_original/entities.txt
+-   data/mkg_gc_original/embedding_mapping_review.csv
+-   build_embedding_mapping.py
+-   resolve_embedding_names.py
+-   save_embedding_vectors.py
+-   inspect_embeddings.py
+-   check_embedding_data.py
+-   verify_embedding_vectors.py
+-   update_catalogue_embedding_flags.py
+
+A development issue involved matching embedding entity names to Neo4j
+entity names. Differences in punctuation, brackets, spacing, and complex
+chemical names can prevent a direct string match. A brace-mismatch
+verification script was used to inspect difficult names. The recorded
+check reported 23 verified matches and 0 unmatched brace cases for the
+tested set.
+
+Do not assume that every embedding vector has a verified one-to-one
+mapping unless the relevant mapping reports confirm it. A name match
+should be validated against the entity catalogue and graph identifier.
+
+================================================================ 3.
+MODULE 1 - BIOMEDICAL QUERY PROCESSING
+================================================================
+
+3.1 Purpose
+
+The query-processing module interprets the user’s natural-language
+biomedical question and prepares structured information for graph
+retrieval.
+
+Its purpose is to reduce the gap between a question written in natural
+language and the entities, intent, and retrieval complexity required by
+the graph system.
+
+3.2 Package files
+
+The query_processing/ directory contains:
+
+-   biomedical_ner.py
+-   complexity_analysis.py
+-   config.py
+-   entity_normalization.py
+-   graph_entity_resolver.py
+-   intent_detection.py
+-   preprocessing.py
+-   query_processor.py
+-   schemas.py
+-   init.py
+
+3.3 Query preprocessing
+
+File: preprocessing.py
+
+Preprocessing prepares the raw question for later analysis. Typical
+responsibilities in this project include checking that the input is a
+valid non-empty string and normalizing text while preserving important
+biomedical symbols and gene-symbol case where required.
+
+Why it is needed: Biomedical names and gene symbols can be sensitive to
+punctuation, case, and formatting. Aggressive text normalization can
+damage a gene symbol or make two distinct identifiers appear identical.
+
+Observed test coverage: - gene symbol case preservation; - rejection of
+an empty question; - rejection of a non-string question.
+
+3.4 Biomedical named-entity recognition
+
+File: biomedical_ner.py
+
+Biomedical NER identifies biomedical mentions in the processed question.
+Relevant entity categories can include diseases, genes, drugs, and other
+biomedical concepts, depending on the NER implementation and its
+available resources.
+
+For the example question:
+
+    What genes are associated with gastric cancer?
+
+A key entity to identify is the disease mention “gastric cancer”. The
+query processor then uses the identified entity information in
+normalization and graph resolution.
+
+NER output is a candidate extraction, not a guarantee that every mention
+has been correctly identified. Ambiguous abbreviations and terms that
+have multiple biomedical meanings require care.
+
+3.5 Entity normalization
+
+File: entity_normalization.py
+
+Entity normalization attempts to map a mention in the question to a
+consistent catalogue representation. This is necessary because a
+question may use a common disease name while the graph stores a related
+preferred name, such as “gastric carcinoma”.
+
+The module uses the entity catalogue. The project includes a
+build_entity_catalogue.py utility and data/entity_catalogue.json.
+
+Normalization should not blindly merge similar-looking names. For
+example, “HER2” and “HER - 2” may be spelling variants, while “p53” and
+“TP53” can have a biological relationship but should not automatically
+be treated as the same graph identifier without catalogue validation.
+
+3.6 Graph entity resolution
+
+File: graph_entity_resolver.py
+
+Graph entity resolution links normalized biomedical mentions to actual
+entities in Neo4j. This is important because retrieval requires a graph
+node or identifier, not just a text string.
+
+The resolver uses the graph and catalogue information to determine
+whether a question entity can be mapped to a graph entity. A failed or
+ambiguous resolution can prevent useful retrieval or lead to retrieval
+from the wrong node.
+
+A previously inspected graph query returned “gastric carcinoma” with
+several labels, including Disease and Gene. This highlighted the need to
+inspect node labels and data modelling carefully rather than assuming
+that a name always has only one label.
+
+3.7 Intent detection
+
+File: intent_detection.py
+
+Intent detection determines what kind of information the user is
+requesting. Examples of possible intent categories include: -
+relationship questions; - definition questions; - other biomedical
+question types supported by the implementation.
+
+The distinction affects retrieval. A question asking “What is X?” may
+need descriptive evidence, while “What genes are associated with X?”
+requires relationship-oriented retrieval.
+
+Recorded tests: - relationship intent detection passed; - definition
+intent detection passed.
+
+3.8 Query complexity analysis
+
+File: complexity_analysis.py
+
+Complexity analysis estimates how demanding the question is for graph
+retrieval. It can use signals such as the number of entities,
+relationship language, or pathway-related wording to help select a
+retrieval strategy.
+
+A recorded test named test_pathway_signal_suggests_multi_hop passed.
+This indicates that a pathway-related signal in the test question
+suggested multi-hop retrieval.
+
+The complexity output is a planning signal. It should not be interpreted
+as proof that a particular number of hops is biologically necessary.
+
+3.9 Query schemas and orchestration
+
+Files: - schemas.py - query_processor.py - config.py
+
+Schemas define the structured data passed between query-processing
+components. The query processor coordinates preprocessing, NER,
+normalization, graph resolution, intent detection, and complexity
+analysis.
+
+The intended result is a structured biomedical query object that later
+modules can use consistently, rather than each retrieval component
+having to re-interpret the original question independently.
+
+3.10 Query-processing test results
+
+The recorded command was:
+
+    python -m pytest tests -v
+
+Six tests passed: -
+tests/test_complexity.py::test_pathway_signal_suggests_multi_hop -
+tests/test_intent.py::test_relationship_intent -
+tests/test_intent.py::test_definition_intent -
+tests/test_preprocessing.py::test_normalize_preserves_gene_symbol_case -
+tests/test_preprocessing.py::test_empty_question_rejected -
+tests/test_preprocessing.py::test_non_string_rejected
+
+Result: 6 passed in 0.20 seconds.
+
+These tests cover selected query-processing behaviours. They do not test
+all NER cases, all normalization aliases, all Neo4j resolution
+scenarios, or the complete pipeline.
+
+================================================================ 4.
+MODULE 2 - ADAPTIVE AGENTIC GRAPHRAG RETRIEVAL
+================================================================
+
+4.1 Purpose
+
+The retrieval module obtains relevant evidence from the knowledge graph.
+It is designed to support more than a fixed one-hop query. It includes
+planning, single-hop and multi-hop retrieval, semantic and hybrid
+retrieval, evidence ranking, gap detection, relationship validation, and
+adaptive control.
+
+The word “adaptive” refers to changing or stopping retrieval based on
+the retrieval plan and evidence/gap signals. The word “agentic” refers
+to the retrieval workflow being coordinated by a controller/retriever
+rather than being one isolated graph query.
+
+4.2 Package files
+
+The retrieval/ directory contains:
+
+-   adaptive_controller.py
+-   agentic_retriever.py
+-   evidence_ranker.py
+-   gap_detector.py
+-   hybrid_retriever.py
+-   multi_hop.py
+-   relationship_validator.py
+-   retrieval_planner.py
+-   semantic_retriever.py
+-   single_hop.py
+-   init.py
+
+4.3 Retrieval planning
+
+File: retrieval_planner.py
+
+The planner selects an appropriate retrieval approach based on the
+structured query and its intent/complexity. It helps decide whether a
+direct graph lookup, multi-hop exploration, semantic retrieval, or a
+combined strategy is appropriate.
+
+A relationship question about genes associated with a disease naturally
+requires finding graph relationships connecting the disease and gene
+entities. A pathway question may require exploring intermediate nodes
+and therefore can suggest multi-hop retrieval.
+
+4.4 Single-hop retrieval
+
+File: single_hop.py
+
+Single-hop retrieval searches for evidence directly connected to the
+resolved query entity or entities. It is useful when the required answer
+is available through a direct graph relationship.
+
+Recorded integration observation: - 2,471 results; - 1,853 unique
+targets.
+
+These values are from a particular test run and should not be treated as
+universal performance figures.
+
+4.5 Multi-hop retrieval
+
+File: multi_hop.py
+
+Multi-hop retrieval explores graph paths that extend beyond a direct
+connection. This can reveal indirect relationships and intermediate
+biomedical entities.
+
+Recorded integration observation: - 100 results (subject to the
+configured result cap); - 63 unique targets.
+
+A result cap is important because graph expansion can grow rapidly. A
+large number of hops can introduce irrelevant or weakly related
+evidence, so multi-hop retrieval needs constraints and ranking.
+
+4.6 Semantic retrieval
+
+File: semantic_retriever.py
+
+Semantic retrieval uses embedding-based similarity to find entities or
+evidence that may be relevant even when the wording differs from the
+question. It is useful for biomedical terminology variation, but
+semantic similarity alone does not prove that two entities or claims are
+equivalent.
+
+The project contains embedding files and mapping utilities. The
+reliability of semantic retrieval depends on correct mapping between
+embedding entries and graph entities.
+
+A direct semantic override test returned 10 results in the recorded
+development checks.
+
+4.7 Hybrid retrieval
+
+File: hybrid_retriever.py
+
+Hybrid retrieval combines retrieval signals, such as graph-based and
+semantic retrieval, to improve coverage. The purpose is to use explicit
+graph structure while also benefiting from semantic similarity.
+
+Recorded integration observation: - 104 results; - 89 unique targets.
+
+These values belong to a specific test run and do not establish that
+hybrid retrieval is always better than the other strategies.
+
+4.8 Evidence ranking
+
+File: evidence_ranker.py
+
+The evidence ranker orders retrieved evidence according to relevance and
+available scoring signals. Ranking is necessary because retrieval may
+return many candidate records, while the downstream context builder has
+a limited context budget.
+
+A high ranking score means that the record scored well according to the
+implemented ranking criteria. It does not automatically mean that the
+relationship is biologically true or supported by an independent
+clinical study.
+
+4.9 Gap detection
+
+File: gap_detector.py
+
+Gap detection assesses whether the current retrieval has uncovered
+enough relevant evidence or whether further retrieval may be useful. It
+contributes to the adaptive controller’s decision about continuing or
+stopping retrieval.
+
+A gap signal is a system-level retrieval assessment. It is not a
+guarantee that the knowledge graph itself is complete.
+
+4.10 Relationship validation
+
+File: relationship_validator.py
+
+Relationship validation checks retrieved relationships against
+structural rules or expected endpoint patterns. For example, a
+relationship category may be expected to connect particular entity
+types.
+
+The project uses validation statuses including: - consistent; -
+dataset_observed_unverified.
+
+“consistent” means that the relationship passed the configured
+structural validation logic. It does not prove biological truth.
+
+“dataset_observed_unverified” means that the relationship was observed
+in the dataset but did not meet the strict expected structural pattern
+used by the validator. It should not automatically be described as
+false.
+
+4.11 Adaptive controller
+
+File: adaptive_controller.py
+
+The adaptive controller coordinates retrieval iterations. It can use the
+planner’s strategy, retrieval results, evidence quality, gap
+information, and hop limits to decide whether to expand retrieval or
+stop.
+
+The project tested controller expansion beyond hop one using a fake
+retriever. This verifies controller behaviour under the test conditions,
+but it is not the same as proving that the real Neo4j graph will always
+trigger successful adaptive expansion.
+
+In one real-graph example, retrieval had 94 unique targets at hop one
+and the controller early-stopped. Therefore, real-graph multi-hop
+expansion should be tested with questions that genuinely produce a
+retrieval gap.
+
+4.12 Agentic retriever
+
+File: agentic_retriever.py
+
+The agentic retriever coordinates the retrieval components and exposes a
+higher-level retrieval workflow. It uses the planning and adaptive
+components to obtain and organize evidence for the next stage.
+
+4.13 Recorded retrieval checks
+
+Selected recorded checks: - single-hop integration: 2,471 results and
+1,853 unique targets; - multi-hop integration: 100 results and 63 unique
+targets; - hybrid integration: 104 results and 89 unique targets; -
+semantic override: 10 results; - strategy planner tests passed; -
+fake-retriever adaptive expansion, early-stop, maximum-hop and error
+handling tests passed; - relationship validation examples and evidence
+ranking checks passed.
+
+Caution: The adaptive controller’s expansion beyond hop one was checked
+with a fake retriever. A real-graph example early-stopped at hop one. Do
+not claim that all adaptive multi-hop behaviour has been validated on
+the real graph.
+
+================================================================ 5.
+MODULE 3 - EVIDENCE INTEGRATION AND CONTEXT CONSTRUCTION
+================================================================
+
+5.1 Purpose
+
+Different retrieval strategies can return overlapping or differently
+structured evidence. The evidence integration module combines,
+deduplicates, organizes, and selects evidence to create a context that
+the language model can consume.
+
+It acts as the bridge between graph retrieval and answer generation.
+
+5.2 Package files
+
+The evidence_integration/ directory contains:
+
+-   schemas.py
+-   evidence_merger.py
+-   evidence_deduplicator.py
+-   evidence_organizer.py
+-   context_builder.py
+-   init.py
+
+5.3 Evidence schemas
+
+File: schemas.py
+
+Schemas define the expected evidence structure and help keep information
+consistent between integration components. Evidence can include source
+and target entities, labels, relationship details, validation
+information, retrieval method, and ranking information.
+
+5.4 Evidence merger
+
+File: evidence_merger.py
+
+The merger combines evidence returned by different retrieval strategies
+or retrieval passes into a common collection.
+
+The goal is to preserve relevant evidence from different retrieval
+methods without requiring downstream components to understand every
+retrieval module’s internal output format.
+
+5.5 Evidence deduplicator
+
+File: evidence_deduplicator.py
+
+The deduplicator attempts to identify repeated evidence records and
+reduce redundancy.
+
+Recorded run: - merged evidence: 2,471; - unique evidence after
+deduplication: 2,175; - unique targets: 1,853.
+
+The numerical reduction is 296 records. However, the reduction has not
+been independently audited record by record in the available development
+notes. Therefore, it should be described as the output of the
+deduplication step, not as proof that all 296 removed records were exact
+duplicates with no information loss.
+
+Deduplication is challenging because records may share endpoints but
+differ in relationship type, direction, source, provenance, validation
+status, or other evidence attributes. A deduplication key must preserve
+distinctions that matter.
+
+5.6 Evidence organizer
+
+File: evidence_organizer.py
+
+The organizer groups or arranges evidence for downstream use. It can
+separate evidence according to validation status and other available
+properties so that the answer-generation stage can distinguish
+structurally consistent records from records requiring caution.
+
+Recorded validation groups: - consistent: 1,137; -
+dataset_observed_unverified: 1,038.
+
+These group counts sum to 2,175 in the recorded run.
+
+5.7 Context builder
+
+File: context_builder.py
+
+The context builder selects a bounded set of evidence records and
+produces the structured context passed to the answer-generation module.
+
+The context limit is important because a language model has a finite
+context window. Sending all 2,175 evidence records may be impractical.
+The builder therefore selected 100 records in the recorded run.
+
+Recorded context output: - total_available_evidence: 2,175; -
+included_evidence_count: 100; - evidence_truncated: true.
+
+The context included source and target entities, labels, relationship
+information, evidence counts, direction, validation status, retrieval
+method, ranking, and semantic similarity where available.
+
+5.8 Evidence count interpretation
+
+An evidence_count field should not be interpreted as the number of
+independent publications, experiments, or clinical studies unless the
+data model explicitly establishes that meaning. It may represent a count
+of records or occurrences in the graph dataset.
+
+5.9 Context selection limitation
+
+The context builder selected the top 100 records according to ranking in
+the recorded run. A top-ranked selection can overrepresent frequent
+entities or relationship patterns. Future improvements could evaluate
+diversity-aware selection, per-entity limits, per-relationship limits,
+or a balanced selection strategy.
+
+================================================================ 6.
+MODULE 4 - LOCAL LLM ANSWER GENERATION
+================================================================
+
+6.1 Purpose
+
+The answer-generation module converts structured graph evidence into a
+readable natural-language answer. It uses a locally hosted LLM through
+Ollama, rather than requiring a paid hosted model API.
+
+The model is used to explain the evidence. The structured relationship
+list is assembled by Python so that the output can preserve explicit
+evidence fields and be checked later.
+
+6.2 Hardware and model decision
+
+The development machine was reported as: - Intel Core i3-1315U, 13th
+Generation; - 8 GB RAM; - Intel UHD graphics; - approximately 477 GB
+SSD, with approximately 81 GB free at the time reported.
+
+The selected model was:
+
+    llama3.2:3b
+
+It was installed and run through Ollama:
+
+    ollama pull llama3.2:3b
+    ollama run llama3.2:3b
+
+The model was observed using CPU processing. The recorded ollama process
+showed a 4,096 context window and approximately 2.6 GB model memory
+usage.
+
+The choice was made to use a small local model that could run on the
+available hardware without a paid API. Local inference can be slower
+than cloud inference, especially on a CPU with limited memory.
+
+6.3 Package files
+
+The answer_generation/ directory contains:
+
+-   llm_client.py
+-   prompt_builder.py
+-   answer_generator.py
+-   init.py
+
+6.4 LLM client
+
+File: llm_client.py
+
+The LLM client communicates with the local Ollama service using Python’s
+standard library HTTP functionality. The endpoint used is:
+
+    http://localhost:11434/api/generate
+
+The configured model is llama3.2:3b. The request uses non-streaming
+output and a temperature setting of 0.2 in the recorded implementation
+notes.
+
+A timeout problem occurred during generation. The original timeout of
+180 seconds was insufficient for the local CPU-based generation run. It
+was increased to 600 seconds. After the change, the user successfully
+ran the local model.
+
+This is a hardware/performance issue rather than necessarily a model or
+Python-code defect.
+
+6.5 Prompt builder
+
+File: prompt_builder.py
+
+The prompt builder extracts and summarizes evidence for the language
+model. For the gastric cancer example, it identifies records where the
+source has a Disease label and the target has a Gene label.
+
+It distinguishes: - canonical GENE_ASSOCIATED_WITH_DISEASE relationships
+that have validation status consistent; - other canonical gene-disease
+records requiring caution, if present; - other relationship types
+recorded between the selected endpoint labels.
+
+The prompt instructs the LLM to produce a short explanatory paragraph
+and not invent or independently list gene names. Python constructs the
+detailed relationship entries from the structured evidence.
+
+The prompt also explains: - structural consistency is not proof of
+biological truth; - evidence_count is not necessarily a count of
+independent studies; - the context is truncated and may not be
+exhaustive.
+
+6.6 Answer generator
+
+File: answer_generator.py
+
+The answer generator coordinates prompt construction, local LLM
+invocation, and deterministic evidence-list construction.
+
+The resulting answer contains: - a short explanatory section generated
+by the LLM; - structurally consistent gene-disease association
+entries; - other recorded relationship entries that require caution; -
+evidence limitations and truncation information; - structured counts and
+metadata in the JSON output.
+
+The deterministic bullet entries include fields such as: -
+disease/source; - gene/target; - relationship type; - validation
+status; - evidence count.
+
+This makes it possible for the verification module to match answer
+entries against graph evidence.
+
+6.7 Important LLM numerical inconsistency encountered
+
+An earlier generation reported 70 consistent gene-disease records in the
+Python-generated structured output, while the LLM explanation
+incorrectly said 75. That was a hallucinated or stale numerical
+statement in the generated explanatory paragraph.
+
+A later generated_answer.json showed: - consistent_gene_count: 75; -
+other_gene_count: 0; - other_recorded_relationship_count: 25; -
+evidence_count: 100.
+
+In that later run, the explanatory paragraph’s reference to 75 was
+aligned with the structured count. The development lesson remains
+important: LLM-generated numerical claims should not be trusted merely
+because they sound plausible. Counts should be computed by Python and
+inserted deterministically, or the LLM should be instructed not to state
+exact counts.
+
+6.8 Output file
+
+The test script test_answer_generation.py loads evidence_context.json,
+generates an answer, and saves generated_answer.json.
+
+The generated answer is limited by the 100-record context. It is not an
+exhaustive answer over all 2,175 available evidence records.
+
+================================================================ 7.
+MODULE 5 - ANSWER VERIFICATION
+================================================================
+
+7.1 Purpose
+
+The answer-verification module checks whether entities and structured
+relationship entries in the generated answer can be traced to the
+evidence context. It is intended to reduce unsupported output and
+provide traceability.
+
+It does not establish clinical validity, biological truth, causality, or
+semantic entailment.
+
+7.2 Package files
+
+The answer_verification/ directory contains:
+
+-   entity_verifier.py
+-   relationship_verifier.py
+-   claim_verifier.py
+-   answer_validator.py
+-   init.py
+
+7.3 Entity verifier
+
+File: entity_verifier.py
+
+The entity verifier extracts entity names from the evidence context and
+checks whether those names appear in the generated answer.
+
+The recent recorded output reported 94 supported entities. This means
+the 94 distinct entity names identified by that verifier were found in
+the answer under its matching rules.
+
+It does not mean that 94 biological entities have been independently
+validated. Also, the original implementation’s unsupported_entities
+field should not be interpreted as a comprehensive detection of every
+unknown entity that an LLM might introduce. The verifier primarily
+checks known evidence entities.
+
+7.4 Relationship verifier
+
+File: relationship_verifier.py
+
+The relationship verifier checks structured answer bullets. It
+compares: - source entity name; - target entity name; - relationship
+type.
+
+It then classifies matching entries according to validation status.
+
+A problem was discovered in the first implementation. It appended one
+verification record for every evidence pair matching a bullet. If
+multiple evidence records matched one answer bullet, the verifier
+counted the same answer entry more than once.
+
+This produced: - 77 supported relationship matches; - 26 unverified
+relationship matches; - 103 combined matches,
+
+even though the answer contained 100 structured relationship entries.
+
+The verifier was revised so that each answer bullet is counted once,
+while still recording how many evidence records matched that entry. The
+revised result was:
+
+-   total answer relationship entries: 100;
+-   supported relationship entries: 75;
+-   unverified relationship entries: 25;
+-   unmatched relationship entries: 0.
+
+7.5 Claim verifier
+
+File: claim_verifier.py
+
+The claim verifier checks each structured relationship bullet against
+the evidence context. It looks for source, target, and relationship
+type.
+
+The earlier implementation also split the complete answer into
+paragraphs and attempted to verify explanatory paragraphs as if each
+were a specific relationship claim. This caused ordinary explanatory
+text to be marked untraceable because it did not necessarily contain
+both endpoint names.
+
+The code was revised to focus on structured relationship bullets.
+General explanatory paragraphs are no longer counted as individual
+relationship claims.
+
+The latest recorded output was: - total_checked_entries: 100; -
+traceable_count: 100; - untraceable_count: 0.
+
+7.6 Answer validator
+
+File: answer_validator.py
+
+The answer validator coordinates entity, relationship, and claim
+verification and produces a combined verification result. The test
+script test_answer_verification.py loads generated_answer.json and
+evidence_context.json, runs the validator, and writes
+answer_verification_output.json.
+
+The status “completed” means the verification process ran. It should not
+automatically be interpreted as a scientific or clinical approval of the
+answer.
+
+7.7 Latest recorded verification output
+
+The latest recorded test output was:
+
+    Status: completed
+    Supported entities: 94
+    Supported relationships: 75
+    Unverified relationships: 25
+    Traceable sentences: 100
+    Untraceable sentences: 0
+
+A subsequent JSON inspection reported:
+
+    total_answer_relationship_entries: 100
+    supported_relationship_count: 75
+    unverified_relationship_count: 25
+    unmatched_relationship_count: 0
+
+    total_checked_entries: 100
+    traceable_count: 100
+    untraceable_count: 0
+
+These values show that all 100 structured answer entries were matched to
+the supplied evidence under the current string-matching rules. This is
+traceability, not proof that the relationship meaning is biologically
+correct or that the generated explanation semantically follows from the
+evidence.
+
+================================================================ 8.
+DEVELOPMENT PROBLEMS AND HOW THEY WERE ADDRESSED
+================================================================
+
+8.1 Graph labels and node interpretation
+
+Problem: A node appeared with multiple labels, such as Entity, Gene,
+Disease, and Drug. It was unclear whether every biomedical entity should
+be treated as a disease.
+
+Why it mattered: A node can carry a general label and one or more domain
+labels. Treating all nodes as one type would damage entity resolution
+and relationship validation.
+
+Action: The graph was inspected using Cypher queries and labels were
+examined explicitly. The implementation uses endpoint labels when
+extracting Disease-to-Gene evidence.
+
+Lesson: Do not infer a node’s biomedical type from the general Entity
+label alone.
+
+8.2 Relationship categories stored as properties
+
+Problem: The relationship category was available in a property such as
+r.type, but not necessarily as a separate Neo4j relationship type.
+
+Why it mattered: Cypher queries that expected a named relationship type
+would not necessarily match the stored graph representation.
+
+Action: The relationship structure was inspected and the original
+category was retained/read through relationship properties.
+
+Lesson: Understand the actual Neo4j data model before writing retrieval
+queries. A property value and a Neo4j relationship type are different
+things.
+
+8.3 Entity-name and embedding mapping
+
+Problem: Names in the embedding data did not always match names stored
+in Neo4j. Punctuation, spacing, brackets, and complex chemical names
+caused difficult matches.
+
+Action: Mapping and inspection scripts were used. A brace-mismatch check
+reported 23 verified matches and 0 unmatched brace cases for the tested
+entries.
+
+Lesson: String normalization helps, but it must not silently merge
+different biomedical entities. Identifier-level validation is
+preferable.
+
+8.4 Git repository and project folder handling
+
+Problem: Git commands were at one point being run from a parent folder
+that had an unrelated repository. The project also needed a clean
+repository initialized and connected to the intended GitHub repository.
+
+Action: Git was initialized and operated from the actual KG project
+folder. The branch was changed to main and the intended origin was
+configured. Project files were staged from the correct project directory
+and pushed to the repository: https://github.com/Sreelakshmi-K-S/KG
+
+Lesson: Always check the current directory and git status before staging
+or pushing. Avoid staging files from a parent directory containing
+unrelated projects.
+
+8.5 Retrieval result volume
+
+Problem: Graph retrieval can return a large number of results. Multi-hop
+expansion can increase result volume and may include weakly relevant
+evidence.
+
+Action: The retrieval package includes ranking, gap detection, adaptive
+control, and maximum-hop/result constraints. The evidence context
+builder also limits the number of records passed to the LLM.
+
+Lesson: More retrieved records do not automatically mean better answers.
+Retrieval quality, relevance, diversity, and provenance matter.
+
+8.6 Testing adaptive expansion
+
+Problem: The controller needed tests for continuing to another hop,
+early stopping, maximum-hop handling, and error handling.
+
+Action: These behaviours were tested using a fake retriever. A real
+graph test also ran, but one example had 94 unique targets at hop one
+and early-stopped.
+
+Lesson: A fake retriever is useful for deterministic controller tests,
+but it does not replace end-to-end validation against Neo4j. Real-graph
+questions that require further expansion should be added to the test
+set.
+
+8.7 Evidence deduplication
+
+Problem: The merger returned 2,471 records and the deduplicator returned
+2,175. It was not independently confirmed that every removed record was
+a true duplicate with no distinct provenance or relationship
+information.
+
+Action: The deduplication output was inspected and passed into
+organization and context construction.
+
+Lesson: Deduplication rules should be tested with records that differ by
+relationship type, direction, source, target, provenance, and validation
+status. The count reduction alone does not prove correctness.
+
+8.8 Context truncation
+
+Problem: The evidence context contained 2,175 available records, but
+only 100 were included for answer generation.
+
+Why it mattered: The LLM cannot answer from records it never received.
+The answer may omit relevant graph evidence outside the selected
+context.
+
+Action: The context output records total_available_evidence,
+included_evidence_count, and evidence_truncated.
+
+Lesson: The generated answer must disclose truncation and must not claim
+to be exhaustive.
+
+8.9 Local LLM performance
+
+Problem: The local model took longer than the configured 180-second
+timeout.
+
+Why it happened: The machine had 8 GB RAM and CPU-based inference. Small
+local models can still take significant time to generate output on
+constrained hardware.
+
+Action: The timeout was increased to 600 seconds. The Llama 3.2 3B model
+was successfully run through Ollama.
+
+Lesson: A local model avoids paid API usage but has hardware and latency
+limits. The timeout should be configurable, and errors should be handled
+clearly.
+
+8.10 LLM hallucinated count
+
+Problem: One LLM explanation said 75 consistent records while the
+Python-generated structured answer at that point contained 70.
+
+Action: The mismatch was identified by comparing generated_answer.json
+fields with the explanatory text. The later recorded output contained 75
+consistent records, matching the later structured count.
+
+Lesson: Exact counts should be calculated in Python, not left to the
+LLM. The LLM should explain evidence, while deterministic code should
+supply numerical facts.
+
+8.11 Relationship verifier double-counting
+
+Problem: The original verifier counted each matching evidence pair. A
+single answer bullet could match multiple pairs and inflate the totals
+to 103.
+
+Action: The revised relationship verifier counts each answer bullet once
+and retains a matching_evidence_count field to show how many evidence
+records matched it.
+
+Latest result: 75 supported + 25 unverified + 0 unmatched = 100 entries.
+
+8.12 Claim verifier misclassified explanation text
+
+Problem: The original claim verifier treated explanatory paragraphs as
+relationship claims. General explanation text was marked untraceable
+because it did not contain both source and target names.
+
+Action: The revised verifier checks structured relationship bullets
+only.
+
+Latest result: 100 checked, 100 traceable, 0 untraceable.
+
+8.13 Difference between traceability and correctness
+
+Problem: A matching string does not prove that the answer semantically
+represents the relationship correctly.
+
+Action: The verification output explicitly states that traceability does
+not establish semantic entailment or biological correctness.
+
+Future improvement: Add semantic claim checking, identifier-based
+matching, provenance-aware verification, and expert-reviewed biomedical
+validation. Such checks must be separately evaluated and must not be
+conflated with the current string-based traceability checks.
+
+================================================================ 9. TEST
+SCRIPTS AND OUTPUT FILES
+================================================================
+
+9.1 Test scripts in project root
+
+The project contains these test scripts:
+
+-   test_adaptive_retrieval.py
+-   test_answer_generation.py
+-   test_answer_verification.py
+-   test_evidence_integration.py
+-   test_evidence_ranker.py
+-   test_graph_resolver.py
+-   test_multi_hop.py
+-   test_prompt_builder.py
+-   test_relationship_validator.py
+-   test_single_hop.py
+
+The tests/ directory contains: - test_complexity.py - test_intent.py -
+test_preprocessing.py
+
+The root-level scripts are useful for testing individual modules and
+selected integration paths. The six tests collected by “python -m pytest
+tests -v” are the tests inside the tests/ directory; they do not
+automatically include every root-level test script.
+
+9.2 Important output files
+
+-   retrieval_output.json
+-   evidence_context.json
+-   generated_answer.json
+-   answer_verification_output.json
+-   adaptive_output.txt
+-   results/single_hop_test.json
+-   results/multi_hop_test.json
+-   results/semantic_test.json
+-   results/pure_semantic_test.json
+
+These files preserve outputs from particular runs. They should be
+regenerated when inputs, code, graph contents, or configuration change.
+
+9.3 Commands used
+
+Run the query-processing test suite:
+
+    python -m pytest tests -v
+
+Compile Python files to check syntax:
+
+    python -m compileall -q .
+
+Run evidence integration:
+
+    python test_evidence_integration.py
+
+Run answer generation:
+
+    python test_answer_generation.py
+
+Run answer verification:
+
+    python test_answer_verification.py
+
+Inspect generated verification JSON in PowerShell:
+
+    $result = Get-Content answer_verification_output.json -Raw | ConvertFrom-Json
+    $result.relationship_verification
+    $result.claim_verification
+
+Check Git status before committing:
+
+    git status
+
+These commands assume the terminal is in the project root and required
+services/configuration are available.
+
+================================================================ 10.
+CURRENT PROJECT STRUCTURE
+================================================================
+
+The main project structure observed during development is:
+
+KG-main/ | |– query_processing/ | |– biomedical_ner.py | |–
+complexity_analysis.py | |– config.py | |– entity_normalization.py | |–
+graph_entity_resolver.py | |– intent_detection.py | |– preprocessing.py
+| |– query_processor.py | |– schemas.py | |– retrieval/ | |–
+adaptive_controller.py | |– agentic_retriever.py | |– evidence_ranker.py
+| |– gap_detector.py | |– hybrid_retriever.py | |– multi_hop.py | |–
+relationship_validator.py | |– retrieval_planner.py | |–
+semantic_retriever.py | |– single_hop.py | |– evidence_integration/ | |–
+schemas.py | |– evidence_merger.py | |– evidence_deduplicator.py | |–
+evidence_organizer.py | |– context_builder.py | |– answer_generation/ |
+|– llm_client.py | |– prompt_builder.py | |– answer_generator.py | |–
+answer_verification/ | |– entity_verifier.py | |–
+relationship_verifier.py | |– claim_verifier.py | |– answer_validator.py
+| |– data/ | |– entity_catalogue.json | |– relationship_catalogue.json |
+|– final_entity_mapping.csv | |– neo4j_mapping_report.csv | |–
+mkg_gc_original/ | |– neo4j_import/ | |– docs/ |– results/ |– tests/ |–
+main.py |– config.yaml |– requirements.txt |– README.md
+
+================================================================ 11.
+CURRENT VALIDATION STATUS
+================================================================
+
+11.1 Confirmed recorded results
+
+-   Six tests in the tests/ directory passed.
+-   “python -m compileall -q .” completed without reporting syntax
+    errors.
+-   Answer generation completed using the local Ollama model.
+-   Answer verification completed.
+-   Latest answer verification reported 94 supported entities.
+-   Latest relationship verification reported 75 structurally consistent
+    entries, 25 unverified entries, and 0 unmatched entries.
+-   Latest claim verification reported 100 traceable entries and 0
+    untraceable entries.
+
+11.2 What is not yet established
+
+The following should not yet be claimed as fully complete: - a single
+end-to-end execution from user question through all five modules; -
+exhaustive retrieval of all relevant gastric-cancer evidence; - complete
+validation of real-graph adaptive expansion beyond hop one; - biological
+truth of every structurally consistent relationship; - independent-study
+meaning for evidence_count; - semantic entailment of every generated
+explanatory sentence; - correctness of every entity alias or embedding
+mapping; - absence of all possible bugs in the modules.
+
+================================================================ 12.
+NEXT DEVELOPMENT STEPS
+================================================================
+
+12.1 End-to-end orchestration
+
+The next major engineering task is to connect all five modules into one
+runtime pipeline.
+
+The intended sequence is:
+
+1.  Accept the user question.
+2.  Run query preprocessing and biomedical query analysis.
+3.  Resolve question entities against Neo4j.
+4.  Plan and execute retrieval.
+5.  Combine, deduplicate, rank, and organize evidence.
+6.  Build the bounded evidence context.
+7.  Generate an answer using the local LLM.
+8.  Verify entities, relationships, and structured claims.
+9.  Return the answer and verification report.
+
+The current project tree contains main.py, but its complete integration
+behaviour has not been confirmed in the available notes. Inspect it
+before changing it. Do not assume that all modules are already connected
+merely because the files exist.
+
+12.2 Add tests for the newer modules
+
+The six pytest tests currently cover selected query-processing
+behaviours. Add automated tests for: - evidence merger; - evidence
+deduplication; - context builder truncation; - answer prompt
+construction; - relationship verifier one-entry-one-count behaviour; -
+claim verifier handling of explanatory paragraphs; - answer validator
+empty-answer handling; - LLM client timeout and service errors using a
+mocked local endpoint.
+
+12.3 Real-graph adaptive retrieval tests
+
+Choose test questions that exercise: - direct one-hop retrieval; -
+genuine multi-hop retrieval; - early stopping; - maximum-hop stopping; -
+retrieval with no matching entity; - retrieval with weak or insufficient
+evidence.
+
+Record the actual graph results and compare them with the controller’s
+expected behaviour.
+
+12.4 Improve evidence selection
+
+Evaluate whether the top 100 evidence records provide enough entity and
+relationship diversity. Consider a configurable context budget and
+diversity-aware selection. Preserve provenance and validation metadata.
+
+12.5 Improve answer verification
+
+Potential improvements include: - use stable graph identifiers instead
+of name-only matching; - ensure one answer entry maps to the correct
+evidence pair; - check relationship direction; - detect entities in
+generated explanatory prose; - evaluate semantic entailment
+separately; - preserve provenance and source records; - add
+expert-reviewed examples for biomedical correctness.
+
+12.6 Documentation and repository maintenance
+
+After integration: - update README.md with the complete architecture and
+run instructions; - add a system architecture diagram; - document
+configuration and environment requirements; - document test commands and
+known limitations; - remove accidental temporary files such as
+test_answer_generation.pyv only after confirming they are not needed; -
+check .gitignore for cache and generated-file rules; - run tests from a
+clean environment where practical; - review git status before commit and
+push.
+
+================================================================ 13. HOW
+TO EXPLAIN THE PROJECT TO A GUIDE
+================================================================
+
+A concise technical explanation:
+
+“This project develops an adaptive multi-hop GraphRAG system for
+gastric-cancer biomedical questions. It first processes the user’s
+question using biomedical preprocessing, entity recognition,
+normalization, graph entity resolution, intent detection, and complexity
+analysis. The retrieval module then plans and executes graph-based,
+multi-hop, semantic, or hybrid retrieval and uses ranking, gap
+detection, and adaptive control to manage retrieval. Retrieved evidence
+is merged, deduplicated, organized, and limited to a context that can be
+passed to a locally hosted Llama 3.2 3B model through Ollama. Python
+constructs the structured evidence entries, while the language model
+provides an explanatory paragraph. Finally, the answer-verification
+module checks whether entity names and structured relationship entries
+can be traced to the evidence context.
+
+In the current recorded example, 100 evidence entries were included in
+the answer context: 75 were classified as structurally consistent
+canonical gene-disease associations and 25 were other recorded
+relationship types requiring caution. The verification stage matched all
+100 structured entries to the supplied evidence. This demonstrates
+traceability under the implemented matching rules, not proof of
+biological truth. The evidence context was truncated, so the answer is
+not exhaustive. The next major development task is to validate the
+complete end-to-end pipeline.”
+
+================================================================ 14.
+GLOSSARY
+================================================================
+
+Biomedical NER: Biomedical named-entity recognition; identifying
+biomedical mentions in natural-language text.
+
+Entity normalization: Mapping spelling or naming variants to a
+consistent representation.
+
+Graph entity resolution: Linking a question entity to an actual node or
+identifier in Neo4j.
+
+Knowledge graph: A graph of entities and their relationships.
+
+Cypher: The query language used to query Neo4j.
+
+Single-hop retrieval: Retrieving evidence directly connected to a query
+entity.
+
+Multi-hop retrieval: Exploring graph paths through more than one
+relationship.
+
+Semantic retrieval: Retrieval based on embedding similarity.
+
+Hybrid retrieval: Combining graph and semantic retrieval signals.
+
+Evidence ranking: Ordering retrieved records according to
+relevance/scoring criteria.
+
+Gap detection: Assessing whether further retrieval may be useful.
+
+Adaptive retrieval: Changing or stopping retrieval based on controller
+and evidence signals.
+
+Evidence deduplication: Reducing repeated evidence records while
+attempting to preserve meaningful differences.
+
+Context construction: Selecting and formatting evidence for the language
+model.
+
+LLM: Large language model.
+
+Ollama: A local model runtime used to serve the Llama 3.2 3B model in
+this project.
+
+Traceability: The ability to match an answer entry to supplied evidence.
+
+Structural consistency: Passing the project’s configured
+relationship-structure validation rules.
+
+Semantic entailment: Whether the evidence actually supports the meaning
+of a claim.
+
+Biological truth: Whether a biomedical relationship is scientifically
+valid; this requires evidence and validation beyond string matching or
+graph structural checks.
+
+================================================================ 15.
+FINAL SUMMARY
+================================================================
+
+The project has been developed as a modular biomedical GraphRAG system.
+The five main modules have distinct responsibilities:
+
+1.  Query processing understands and structures the question.
+2.  Adaptive agentic retrieval finds relevant graph evidence.
+3.  Evidence integration combines and prepares evidence for the LLM.
+4.  Answer generation creates an explanation and structured answer using
+    a local LLM and Python.
+5.  Answer verification checks whether structured answer entries can be
+    traced to the supplied evidence.
+
+The development process addressed graph-label interpretation,
+relationship storage representation, entity and embedding mapping, Git
+repository location, retrieval volume, adaptive controller testing,
+evidence deduplication, context truncation, local model latency, LLM
+numerical inconsistency, relationship double-counting, and
+claim-verification misclassification.
+
+The latest recorded verification run reported: - 94 supported
+entities; - 75 structurally consistent relationship entries; - 25
+unverified relationship entries; - 100 traceable structured entries; - 0
+untraceable structured entries.
+
+The six tests in the tests/ directory passed, and compileall completed
+without reporting syntax errors.
+
+The next major milestone is complete end-to-end integration and testing.
+Only after that milestone should the project be described as a fully
+integrated and end-to-end validated system.
+
+END OF DOCUMENT

@@ -27,3 +27,10 @@ Thumbs.db
 
 data/entity_catalogue_backup.json
 data/mkg_gc_original/ent2embeddings.pk
+
+# Generated GraphRAG execution outputs
+graphrag_output.json
+retrieval_output.json
+evidence_context.json
+generated_answer.json
+answer_verification_output.json
