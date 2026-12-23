@@ -75,7 +75,6 @@ class AgenticRetriever:
         self.semantic_top_k = semantic_top_k
         self.strategy_override = strategy_override
 
-        # Retrieval components.
         self.single_hop_retriever = SingleHopRetriever(
             driver=driver,
             database=database,
@@ -180,7 +179,6 @@ class AgenticRetriever:
                 "direction": item.get("direction"),
             }
 
-            # Retrieve source labels for validation.
             source_query = """
             MATCH (n:Entity)
             WHERE toLower(trim(n.name)) = $name
@@ -191,6 +189,7 @@ class AgenticRetriever:
             with self.driver.session(
                 database=self.database
             ) as session:
+
                 source_record = session.run(
                     source_query,
                     name=item["source_name"].casefold().strip(),
@@ -198,7 +197,8 @@ class AgenticRetriever:
 
             source_labels = (
                 source_record["labels"]
-                if source_record else ["Entity"]
+                if source_record
+                else ["Entity"]
             )
 
             relationship["validation"] = (
@@ -243,31 +243,51 @@ class AgenticRetriever:
                 "evidence_count": item.get("evidence_count"),
             }
 
+            # IMPORTANT:
+            # Use labels from actual Neo4j relationship endpoints.
+            # Do not use candidate_labels and target_labels here.
+            relationship_source_labels = item[
+                "relationship_start_labels"
+            ]
+
+            relationship_target_labels = item[
+                "relationship_end_labels"
+            ]
+
             relationship["validation"] = (
                 self._validate_relationship(
                     relationship,
-                    item["candidate_labels"],
-                    item["target_labels"],
+                    relationship_source_labels,
+                    relationship_target_labels,
                 )
             )
 
             normalized_results.append({
                 "source_id": None,
                 "source_name": item["source_name"],
-                "source_labels": [],
+
+                # Semantic candidate and graph target labels.
+                "source_labels": item["candidate_labels"],
+
                 "semantic_entity": item["semantic_entity"],
+
                 "target_id": item["target_element_id"],
                 "target_name": item["target_name"],
                 "target_labels": item["target_labels"],
+
                 "hop_count": 1,
+
                 "path_nodes": [
                     item["semantic_entity"],
                     item["target_name"],
                 ],
+
                 "path_relationships": [relationship],
+
                 "semantic_similarity": item[
                     "semantic_similarity"
                 ],
+
                 "retrieval_method": "hybrid",
             })
 
@@ -423,7 +443,6 @@ class AgenticRetriever:
             None,
         )
 
-        # STEP 1: Plan retrieval.
         plan = self.planner.create_plan(
             retrieval_requirements=requirements,
             intent=intent,
@@ -438,8 +457,6 @@ class AgenticRetriever:
                 "results": [],
             }
 
-        # STEP 1A: Apply optional strategy override.
-        # Automatic planning remains unchanged when override is None.
         if self.strategy_override is not None:
 
             selected_strategy = self.strategy_override
@@ -458,7 +475,6 @@ class AgenticRetriever:
                 }
             )
 
-            # Only multi-hop currently uses adaptive expansion.
             plan["allow_adaptive_expansion"] = (
                 selected_strategy == "multi_hop"
             )
@@ -491,7 +507,6 @@ class AgenticRetriever:
                 "results": [],
             }
 
-        # STEP 2: Execute selected strategy.
         execution = self._execute(
             plan,
             requirements,
@@ -499,9 +514,6 @@ class AgenticRetriever:
 
         results = execution.get("results", [])
 
-        # STEP 3: Detect retrieval gaps.
-        # Semantic-only results do not contain graph relationships,
-        # so their coverage is assessed separately.
         if plan["strategy"] == "semantic":
 
             unique_targets = {
@@ -541,7 +553,6 @@ class AgenticRetriever:
                 requirements["target_entity_types"],
             )
 
-        # STEP 4: Summarize decisions.
         execution_history = execution.get(
             "execution_history", []
         )

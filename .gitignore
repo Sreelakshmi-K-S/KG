@@ -34,3 +34,13 @@ retrieval_output.json
 evidence_context.json
 generated_answer.json
 answer_verification_output.json
+
+# Generated experiment and evaluation outputs
+demo_gene_query.json
+evaluation_q1.json
+graphrag_*.json
+phase*_*.json
+
+# Temporary project audit files
+project_audit_files.txt
+project_audit_remaining.txt

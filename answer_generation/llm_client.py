@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import socket
 import urllib.error
 import urllib.request
 from typing import Any
@@ -14,9 +15,8 @@ class OllamaClient:
         self,
         model: str = "llama3.2:3b",
         base_url: str = "http://localhost:11434",
-        timeout: int = 180,
+        timeout: int = 600,
     ) -> None:
-
         self.model = model
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
@@ -24,15 +24,17 @@ class OllamaClient:
     def generate(
         self,
         prompt: str,
-        temperature: float = 0.2,
+        temperature: float = 0.1,
     ) -> str:
 
-        payload = {
+        payload: dict[str, Any] = {
             "model": self.model,
             "prompt": prompt,
             "stream": False,
             "options": {
                 "temperature": temperature,
+                "num_predict": 256,
+                "num_ctx": 2048,
             },
         }
 
@@ -53,7 +55,21 @@ class OllamaClient:
                     response.read().decode("utf-8")
                 )
 
-                return result.get("response", "").strip()
+                explanation = result.get(
+                    "response", ""
+                ).strip()
+
+                if not explanation:
+                    raise RuntimeError(
+                        "Ollama returned an empty response."
+                    )
+
+                return explanation
+
+        except (TimeoutError, socket.timeout) as exc:
+            raise RuntimeError(
+                f"Ollama timed out after {self.timeout} seconds."
+            ) from exc
 
         except urllib.error.URLError as exc:
             raise RuntimeError(

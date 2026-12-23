@@ -17,6 +17,9 @@ class HybridRetriever:
 
     Semantic retrieval identifies relevant biomedical entities.
     Graph traversal explores their actual connected neighbours.
+
+    Relationship endpoint names and labels are retrieved using
+    startNode(r) and endNode(r), preserving Neo4j direction.
     """
 
     def __init__(
@@ -32,9 +35,11 @@ class HybridRetriever:
             )
 
         self.driver = driver
+
         self.semantic_retriever = (
             semantic_retriever or SemanticRetriever(driver)
         )
+
         self.max_neighbors_per_candidate = (
             max_neighbors_per_candidate
         )
@@ -56,26 +61,38 @@ class HybridRetriever:
 
         query = """
         MATCH (candidate:Entity)-[r:RELATION]-(target:Entity)
+
         WHERE toLower(trim(candidate.name)) IN $candidate_names
           AND (
               size($target_types) = 0
-              OR any(label IN labels(target)
-                     WHERE label IN $target_types)
+              OR any(
+                  label IN labels(target)
+                  WHERE label IN $target_types
+              )
           )
+
         RETURN
             candidate.name AS candidate_name,
             labels(candidate) AS candidate_labels,
+
             target.name AS target_name,
             elementId(target) AS target_element_id,
             labels(target) AS target_labels,
+
             r.type AS relationship_type,
             r.evidence_count AS evidence_count,
+
             startNode(r).name AS relationship_start,
-            endNode(r).name AS relationship_end
+            endNode(r).name AS relationship_end,
+
+            labels(startNode(r)) AS relationship_start_labels,
+            labels(endNode(r)) AS relationship_end_labels
+
         LIMIT $result_limit
         """
 
         with self.driver.session() as session:
+
             records = session.run(
                 query,
                 candidate_names=candidate_names,
@@ -86,7 +103,10 @@ class HybridRetriever:
                 ),
             )
 
-            graph_results = [dict(record) for record in records]
+            graph_results = [
+                dict(record)
+                for record in records
+            ]
 
         return graph_results
 
@@ -124,7 +144,12 @@ class HybridRetriever:
 
         for graph_item in graph_results:
 
-            key = graph_item["candidate_name"].casefold().strip()
+            key = (
+                graph_item["candidate_name"]
+                .casefold()
+                .strip()
+            )
+
             semantic_item = semantic_index.get(key)
 
             if semantic_item is None:
@@ -132,29 +157,53 @@ class HybridRetriever:
 
             result = {
                 "source_name": semantic_item["source_name"],
+
                 "semantic_entity": graph_item["candidate_name"],
+
                 "semantic_similarity": semantic_item[
                     "semantic_similarity"
                 ],
-                "target_name": graph_item["target_name"],
-                "target_element_id": graph_item[
-                    "target_element_id"
-                ],
-                "target_labels": graph_item["target_labels"],
+
                 "candidate_labels": graph_item[
                     "candidate_labels"
                 ],
+
+                "target_name": graph_item["target_name"],
+
+                "target_element_id": graph_item[
+                    "target_element_id"
+                ],
+
+                "target_labels": graph_item["target_labels"],
+
                 "relationship_type": graph_item[
                     "relationship_type"
                 ],
-                "evidence_count": graph_item["evidence_count"],
+
+                "evidence_count": graph_item[
+                    "evidence_count"
+                ],
+
+                # Actual Neo4j relationship endpoints.
                 "relationship_start": graph_item[
                     "relationship_start"
                 ],
+
                 "relationship_end": graph_item[
                     "relationship_end"
                 ],
+
+                # Labels belonging to the actual relationship endpoints.
+                "relationship_start_labels": graph_item[
+                    "relationship_start_labels"
+                ],
+
+                "relationship_end_labels": graph_item[
+                    "relationship_end_labels"
+                ],
+
                 "retrieval_method": "hybrid",
+
                 "graph_verified": True,
             }
 
@@ -164,11 +213,14 @@ class HybridRetriever:
         unique_results = {}
 
         for item in hybrid_results:
+
             key = (
                 item["source_name"],
                 item["semantic_entity"],
                 item["target_name"],
                 item["relationship_type"],
+                item["relationship_start"],
+                item["relationship_end"],
             )
 
             existing = unique_results.get(key)

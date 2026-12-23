@@ -6,124 +6,147 @@ from typing import Any
 
 
 class RelationshipVerifier:
-    """Checks each answer relationship entry against graph evidence."""
+    """Verifies structured answer relationships against graph evidence."""
 
     def _normalise(self, text: str) -> str:
-        text = text.lower().replace("_", " ")
+        text = str(text).lower().replace("_", " ")
         return re.sub(r"[^a-z0-9]+", " ", text).strip()
 
-    def _contains_term(self, line: str, term: str) -> bool:
-        """Check a complete normalised term, avoiding partial-name matches."""
-        if not term:
-            return False
+    def _get_evidence_pairs(
+        self,
+        evidence_context: dict[str, Any],
+    ) -> list[dict[str, Any]]:
 
-        padded_line = f" {line} "
-        padded_term = f" {term} "
+        pairs = []
 
-        return padded_term in padded_line
+        for item in evidence_context.get("evidence", []):
+
+            outer_source = item.get("source", {})
+            outer_target = item.get("target", {})
+
+            if isinstance(outer_source, dict):
+                outer_source = outer_source.get("name", "")
+
+            if isinstance(outer_target, dict):
+                outer_target = outer_target.get("name", "")
+
+            for rel in item.get("relationships", []):
+
+                source = rel.get("source") or outer_source
+                target = rel.get("target") or outer_target
+
+                if isinstance(source, dict):
+                    source = source.get("name", "")
+
+                if isinstance(target, dict):
+                    target = target.get("name", "")
+
+                rel_type = rel.get("relationship_type", "")
+
+                if not source or not target or not rel_type:
+                    continue
+
+                validation = rel.get("validation", {})
+
+                if not isinstance(validation, dict):
+                    validation = {}
+
+                pairs.append({
+                    "source": str(source),
+                    "target": str(target),
+                    "relationship_type": str(rel_type),
+                    "source_normalised": self._normalise(source),
+                    "target_normalised": self._normalise(target),
+                    "relationship_normalised": self._normalise(rel_type),
+                    "validation_status": validation.get(
+                        "validation_status", "unknown"
+                    ),
+                })
+
+        return pairs
 
     def verify(
         self,
         answer: str,
         evidence_context: dict[str, Any],
+        structured_evidence: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
 
-        evidence_pairs = []
+        evidence_pairs = self._get_evidence_pairs(evidence_context)
 
-        for item in evidence_context.get("evidence", []):
-            source = item.get("source", {}).get("name", "")
-            target = item.get("target", {}).get("name", "")
+        if structured_evidence is None:
+            structured_evidence = {}
 
-            for relationship in item.get("relationships", []):
-                rel_type = relationship.get("relationship_type", "")
+        # Collect deterministic Python-generated records.
+        answer_records = []
 
-                validation = relationship.get("validation", {})
-                status = validation.get(
-                    "validation_status", "unknown"
-                )
+        for group in (
+            "consistent_gene_associations",
+            "other_gene_associations",
+            "other_recorded_relationships",
+        ):
 
-                if source and target and rel_type:
-                    evidence_pairs.append({
-                        "source": source,
-                        "target": target,
-                        "source_normalised": self._normalise(source),
-                        "target_normalised": self._normalise(target),
-                        "relationship_type": rel_type,
-                        "relationship_normalised": self._normalise(
-                            rel_type
-                        ),
-                        "validation_status": status,
-                    })
+            for item in structured_evidence.get(group, []):
+
+                if group in (
+                    "consistent_gene_associations",
+                    "other_gene_associations",
+                ):
+                    source = item.get("gene", "")
+                    target = item.get("associated_disease", "")
+                else:
+                    source = item.get("source", "")
+                    target = item.get("target", "")
+
+                rel_type = item.get("relationship_type", "")
+
+                if not source or not target or not rel_type:
+                    continue
+
+                answer_records.append({
+                    "source": str(source),
+                    "target": str(target),
+                    "relationship_type": str(rel_type),
+                    "group": group,
+                })
 
         supported = []
         unverified = []
         unmatched = []
 
-        # Each answer bullet is counted exactly once.
-        for line in answer.splitlines():
-            stripped = line.strip()
+        for record in answer_records:
 
-            if not stripped.startswith("- "):
-                continue
+            source_norm = self._normalise(record["source"])
+            target_norm = self._normalise(record["target"])
+            type_norm = self._normalise(record["relationship_type"])
 
-            normalised_line = self._normalise(stripped)
-
-            matches = []
-
-            for pair in evidence_pairs:
-                if (
-                    self._contains_term(
-                        normalised_line,
-                        pair["source_normalised"],
-                    )
-                    and self._contains_term(
-                        normalised_line,
-                        pair["target_normalised"],
-                    )
-                    and self._contains_term(
-                        normalised_line,
-                        pair["relationship_normalised"],
-                    )
-                ):
-                    matches.append(pair)
+            matches = [
+                pair for pair in evidence_pairs
+                if pair["source_normalised"] == source_norm
+                and pair["target_normalised"] == target_norm
+                and pair["relationship_normalised"] == type_norm
+            ]
 
             if not matches:
-                unmatched.append(stripped)
+
+                unmatched.append(record)
                 continue
 
-            # Remove duplicate evidence matches for this answer entry.
-            unique_matches = {}
+            statuses = sorted({
+                str(pair["validation_status"])
+                for pair in matches
+            })
 
-            for pair in matches:
-                key = (
-                    pair["source_normalised"],
-                    pair["target_normalised"],
-                    pair["relationship_normalised"],
-                    pair["validation_status"],
-                )
-                unique_matches[key] = pair
-
-            matches = list(unique_matches.values())
-
-            statuses = {
-                pair["validation_status"] for pair in matches
-            }
-
-            record = {
-                "answer_entry": stripped,
-                "source": matches[0]["source"],
-                "target": matches[0]["target"],
-                "relationship_type": matches[0]["relationship_type"],
-                "validation_statuses": sorted(statuses),
+            result = {
+                **record,
+                "validation_statuses": statuses,
                 "matching_evidence_count": len(matches),
             }
 
-            # Count the answer entry once, even if several evidence
-            # records match it.
             if "consistent" in statuses:
-                supported.append(record)
+                supported.append(result)
             else:
-                unverified.append(record)
+                unverified.append(result)
 
         return {
             "supported_relationships": supported,
@@ -132,13 +155,13 @@ class RelationshipVerifier:
             "unverified_relationship_count": len(unverified),
             "unmatched_relationship_entries": unmatched,
             "unmatched_relationship_count": len(unmatched),
-            "total_answer_relationship_entries": (
-                len(supported) + len(unverified) + len(unmatched)
-            ),
+            "total_answer_relationship_entries": len(answer_records),
+            "evidence_pair_count": len(evidence_pairs),
             "verification_scope": (
-                "Each structured answer relationship entry is counted "
-                "once. Matching is based on source, target and "
-                "relationship type. Consistency indicates structural "
-                "validation and traceability, not biological truth."
+                "Python-generated structured relationship records "
+                "are matched against supplied graph evidence using "
+                "directed source, target and relationship type. "
+                "Structural traceability does not establish "
+                "biological correctness."
             ),
         }

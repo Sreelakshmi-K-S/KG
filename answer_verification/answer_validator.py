@@ -19,7 +19,7 @@ class AnswerValidator:
     def validate(
         self,
         generated_answer: dict[str, Any],
-        evidence_context: dict[str, Any]
+        evidence_context: dict[str, Any],
     ) -> dict[str, Any]:
 
         answer = generated_answer.get("answer", "")
@@ -27,19 +27,35 @@ class AnswerValidator:
         if not answer.strip():
             return {
                 "status": "failed",
-                "reason": "Generated answer is empty."
+                "reason": "Generated answer is empty.",
             }
 
+        # Obtain deterministic Python-generated evidence.
+        structured_evidence = generated_answer.get(
+            "structured_evidence",
+            {},
+        )
+
+        if not isinstance(structured_evidence, dict):
+            structured_evidence = {}
+
+        # Entity verification.
         entity_result = self.entity_verifier.verify(
-            answer, evidence_context
+            answer,
+            evidence_context,
         )
 
+        # Relationship verification using structured evidence.
         relationship_result = self.relationship_verifier.verify(
-            answer, evidence_context
+            answer,
+            evidence_context,
+            structured_evidence,
         )
 
+        # Claim verification remains separate.
         claim_result = self.claim_verifier.verify(
-            answer, evidence_context
+            answer,
+            evidence_context,
         )
 
         return {
@@ -51,5 +67,5 @@ class AnswerValidator:
             "verification_warning": (
                 "Completed checks indicate evidence traceability only. "
                 "They do not guarantee biomedical correctness."
-            )
+            ),
         }

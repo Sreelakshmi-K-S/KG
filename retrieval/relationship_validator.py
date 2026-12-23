@@ -8,22 +8,24 @@ class RelationshipValidator:
     """
     Validates relationship categories against endpoint entity labels.
 
-    Three outcomes are distinguished:
+    Validation outcomes:
 
     1. consistent:
-       Matches the expected structural relationship pattern.
+       The actual source-to-target labels match the expected
+       directed relationship pattern.
 
     2. dataset_observed_unverified:
-       The combination occurs in the original MKG-GC dataset,
+       The directed combination occurs in the original dataset,
        but is outside the strict expected pattern.
 
     3. potential_label_mismatch:
-       The combination was not found in the observed dataset schema.
+       The directed combination was not found in the observed
+       dataset schema.
 
     Original graph relationships are never modified or deleted.
 
-    Dataset-observed combinations are not automatically considered
-    biologically correct.
+    Dataset occurrence and structural consistency do not prove
+    biomedical correctness.
     """
 
     EXPECTED_LABELS = {
@@ -45,11 +47,10 @@ class RelationshipValidator:
         },
     }
 
-    # Endpoint combinations observed in the original
+    # Directed endpoint combinations observed in the original
     # train.tsv, dev.tsv and test.tsv files.
     #
-    # These combinations are evidence of dataset occurrence,
-    # not proof of biomedical correctness.
+    # These indicate dataset occurrence, not biological truth.
 
     DATASET_OBSERVED_LABELS = {
         "GENE_ASSOCIATED_WITH_GENE": {
@@ -115,7 +116,7 @@ class RelationshipValidator:
         """Remove the common Entity label."""
 
         return [
-            label
+            str(label)
             for label in labels
             if label != "Entity"
         ]
@@ -130,17 +131,19 @@ class RelationshipValidator:
         category = relationship.get("relationship_type")
 
         expected = self.EXPECTED_LABELS.get(category)
-
         observed = self.DATASET_OBSERVED_LABELS.get(category)
 
         if expected is None or observed is None:
             return {
                 "is_valid": None,
                 "validation_status": "unknown_relationship_category",
-                "reason": "No validation rule or dataset schema available.",
+                "reason": (
+                    "No validation rule or dataset schema available."
+                ),
                 "relationship_category": category,
                 "source_labels": source_labels,
                 "target_labels": target_labels,
+                "actual_pairs": [],
             }
 
         source_types = self._get_entity_types(source_labels)
@@ -152,41 +155,38 @@ class RelationshipValidator:
             for target_type in target_types
         }
 
-        # Graph retrieval can traverse relationships in either
-        # direction, so check both endpoint orientations.
-        expected_pairs = (
-            expected
-            | {(target, source) for source, target in expected}
-        )
+        # IMPORTANT:
+        # Do not reverse the endpoint pairs.
+        # Neo4j relationship direction must be respected.
 
-        observed_pairs = (
-            observed
-            | {(target, source) for source, target in observed}
-        )
+        matching_expected = actual_pairs & expected
+        matching_observed = actual_pairs & observed
 
-        if actual_pairs & expected_pairs:
+        if matching_expected:
             status = "consistent"
             is_valid = True
+
             reason = (
-                "Endpoint labels match the expected "
-                "structural relationship pattern."
+                "Actual source-to-target endpoint labels match "
+                "the expected directed structural relationship pattern."
             )
 
-        elif actual_pairs & observed_pairs:
+        elif matching_observed:
             status = "dataset_observed_unverified"
             is_valid = None
+
             reason = (
-                "This endpoint combination occurs in the "
-                "original dataset but is outside the strict "
-                "expected relationship pattern. Further "
-                "schema interpretation is required."
+                "This directed endpoint combination occurs in the "
+                "original dataset but is outside the strict expected "
+                "relationship pattern."
             )
 
         else:
             status = "potential_label_mismatch"
             is_valid = False
+
             reason = (
-                "This endpoint combination was not found "
+                "This directed endpoint combination was not found "
                 "in the observed original dataset schema."
             )
 
@@ -197,4 +197,8 @@ class RelationshipValidator:
             "relationship_category": category,
             "source_labels": source_labels,
             "target_labels": target_labels,
+            "actual_pairs": [
+                list(pair)
+                for pair in sorted(actual_pairs)
+            ],
         }

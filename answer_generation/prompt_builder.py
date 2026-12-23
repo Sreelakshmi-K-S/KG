@@ -1,110 +1,103 @@
 
 from __future__ import annotations
 
-import json
+from collections import OrderedDict
 from typing import Any
 
 
 class PromptBuilder:
-    """Builds compact, evidence-grounded biomedical prompts."""
+    """Builds concise, evidence-grounded biomedical prompts."""
 
     def _extract_gene_evidence(
         self,
         evidence: list[dict[str, Any]],
     ) -> dict[str, list[dict[str, Any]]]:
 
-        consistent: dict[str, dict[str, Any]] = {}
-        unverified: dict[str, dict[str, Any]] = {}
-        other_relationships: dict[str, dict[str, Any]] = {}
+        consistent: OrderedDict[str, dict[str, Any]] = OrderedDict()
+        unverified: OrderedDict[str, dict[str, Any]] = OrderedDict()
+        other: OrderedDict[str, dict[str, Any]] = OrderedDict()
 
         for item in evidence:
-            source = item.get("source", {})
-            target = item.get("target", {})
 
-            source_name = source.get("name", "")
-            target_name = target.get("name", "")
+            relationships = item.get("relationships", [])
 
-            source_labels = {
-                str(x).lower()
-                for x in source.get("labels", [])
-            }
-            target_labels = {
-                str(x).lower()
-                for x in target.get("labels", [])
-            }
-
-            # This extraction currently focuses on records
-            # with a Disease source and Gene target.
-            if "disease" not in source_labels:
+            if not isinstance(relationships, list):
                 continue
 
-            if "gene" not in target_labels:
-                continue
+            for rel in relationships:
 
-            for rel in item.get("relationships", []):
-                relationship_type = rel.get(
-                    "relationship_type", "UNKNOWN"
-                )
-
-                validation = rel.get("validation", {})
-                status = validation.get(
-                    "validation_status", "unknown"
-                )
-
-                record = {
-                    "gene": target_name,
-                    "associated_disease": source_name,
-                    "relationship_type": relationship_type,
-                    "evidence_count": rel.get(
-                        "evidence_count", 0
-                    ),
-                    "validation_status": status,
-                }
-
-                entity_key = (
-                    target.get("id")
-                    or target_name.strip().lower()
-                )
-
-                if not entity_key:
+                if not isinstance(rel, dict):
                     continue
 
-                if relationship_type == (
-                    "GENE_ASSOCIATED_WITH_DISEASE"
-                ):
+                rel_type = str(
+                    rel.get("relationship_type", "")
+                ).upper()
+
+                source = str(rel.get("source", "")).strip()
+                target = str(rel.get("target", "")).strip()
+
+                validation = rel.get("validation", {})
+
+                if not isinstance(validation, dict):
+                    validation = {}
+
+                status = str(
+                    validation.get(
+                        "validation_status",
+                        "unverified",
+                    )
+                ).lower()
+
+                if not source or not target:
+                    continue
+
+                if rel_type == "GENE_ASSOCIATED_WITH_DISEASE":
+
+                    record = {
+                        "gene": source,
+                        "associated_disease": target,
+                        "relationship_type": rel_type,
+                        "evidence_count": rel.get(
+                            "evidence_count", 0
+                        ),
+                        "validation_status": status,
+                    }
+
+                    key = f"{source.lower()}|{target.lower()}"
+
                     destination = (
                         consistent
                         if status == "consistent"
                         else unverified
                     )
 
-                    if entity_key not in destination:
-                        destination[entity_key] = record
-                    else:
-                        destination[entity_key]["evidence_count"] = max(
-                            destination[entity_key]["evidence_count"],
-                            record["evidence_count"],
-                        )
-
                 else:
-                    # Preserve other relationship types separately.
-                    # Do not label them as canonical disease-gene
-                    # associations.
-                    relationship_key = (
-                        f"{entity_key}|{relationship_type}"
+
+                    record = {
+                        "source": source,
+                        "target": target,
+                        "relationship_type": rel_type,
+                        "evidence_count": rel.get(
+                            "evidence_count", 0
+                        ),
+                        "validation_status": status,
+                    }
+
+                    key = (
+                        f"{source.lower()}|"
+                        f"{target.lower()}|{rel_type}"
                     )
 
-                    if relationship_key not in other_relationships:
-                        other_relationships[relationship_key] = record
-                    else:
-                        other_relationships[
-                            relationship_key
-                        ]["evidence_count"] = max(
-                            other_relationships[
-                                relationship_key
-                            ]["evidence_count"],
-                            record["evidence_count"],
-                        )
+                    destination = other
+
+                if key not in destination:
+                    destination[key] = record
+
+                else:
+                    destination[key]["evidence_count"] = max(
+                        destination[key]["evidence_count"],
+                        record["evidence_count"],
+                    )
 
         return {
             "consistent_gene_associations": list(
@@ -114,79 +107,94 @@ class PromptBuilder:
                 unverified.values()
             ),
             "other_recorded_relationships": list(
-                other_relationships.values()
+                other.values()
             ),
         }
 
-    def build(
-        self,
-        context: dict[str, Any],
-    ) -> str:
+    def build(self, context: dict[str, Any]) -> str:
 
-        question = context.get("original_question", "")
+        question = context.get(
+            "question",
+            context.get("original_question", ""),
+        )
+
         evidence = context.get("evidence", [])
-
-        if not question:
-            raise ValueError("Original question is missing.")
-
-        if not isinstance(evidence, list):
-            raise ValueError("Evidence must be a list.")
 
         extracted = self._extract_gene_evidence(evidence)
 
-        evidence_summary = {
-            "question": question,
-            "consistent_gene_association_count": len(
-                extracted["consistent_gene_associations"]
-            ),
-            "other_gene_association_count": len(
-                extracted["other_gene_associations"]
-            ),
-            "other_recorded_relationship_count": len(
-                extracted["other_recorded_relationships"]
-            ),
-            "included_evidence_count": len(evidence),
-            "total_available_evidence": context.get(
-                "total_available_evidence", len(evidence)
-            ),
-            "evidence_truncated": context.get(
-                "evidence_truncated", False
-            ),
-        }
+        consistent = extracted[
+            "consistent_gene_associations"
+        ]
 
-        evidence_text = json.dumps(
-            evidence_summary,
-            indent=2,
-            ensure_ascii=False,
-        )
+        unverified = extracted[
+            "other_gene_associations"
+        ]
+
+        other = extracted[
+            "other_recorded_relationships"
+        ]
+
+        # Limit the LLM explanation input to relevant,
+        # concise records. Python retains the complete lists.
+        gene_records = consistent[:40]
+        other_records = other[:15]
+
+        gene_text = "\n".join(
+            f"- {r['gene']} -> {r['associated_disease']}"
+            for r in gene_records
+        ) or "No consistent gene-disease records."
+
+        other_text = "\n".join(
+            f"- {r['source']} -> {r['target']} "
+            f"({r['relationship_type']})"
+            for r in other_records
+        ) or "No other relationship records."
 
         return f"""
-You are a biomedical knowledge graph question-answering assistant.
+You are a biomedical research assistant.
 
-QUESTION:
+Answer the actual user question below.
+
+USER QUESTION:
 {question}
 
-EVIDENCE SUMMARY:
-{evidence_text}
+RETRIEVED GRAPH EVIDENCE:
 
-TASK:
+Consistent gene-disease associations: {len(consistent)}
+Unverified gene-disease associations: {len(unverified)}
+Other recorded relationships: {len(other)}
 
-Write a short explanatory paragraph about the available
-knowledge graph evidence.
+Gene-disease examples:
+{gene_text}
 
-Do not generate or repeat a gene list. The gene list is
-constructed separately from structured graph records.
+Other relationship examples:
+{other_text}
 
-Explain that structurally consistent means the graph
-relationship passed structural validation rules. It does
-not establish biological truth.
+STRICT INSTRUCTIONS:
 
-Do not interpret evidence counts as independent studies.
-Do not invent biomedical mechanisms, clinical facts, or
-relationships.
+1. Address the user's actual question directly.
+2. Use only the supplied graph evidence.
+3. Do not invent genes, pathways, mechanisms or relationships.
+4. Do not invent numerical counts.
+5. Python has calculated the exact record counts. Do not replace
+   these counts with your own estimates.
+6. Distinguish gene-disease associations from other relationships.
+7. Do not assume every entity in a gene-gene relationship
+   is biologically a gene.
+8. Do not interpret structural validation as proof of biology.
+9. If pathways or molecular mechanisms are not explicitly
+   supported, say that the retrieved evidence does not establish them.
+10. Keep the explanation concise and scientifically cautious.
+11. Do not say the user's question is unclear.
 
-If the evidence is truncated, explain that the answer
-covers only the included records and may not be exhaustive.
+Use these sections:
 
-Return only the short explanatory paragraph.
-""".strip()
+1. Direct Answer
+2. Gene-Disease Associations
+3. Other Molecular Relationships
+4. Biological Interpretation
+5. Evidence Limitations
+
+Do not repeat the entire relationship list. Python provides
+the complete structured relationship records separately.
+"""
